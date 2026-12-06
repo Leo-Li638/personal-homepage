@@ -39,9 +39,9 @@
     return L.divIcon({
       className: "cm-pin" + (p.type === "campus" ? " cm-pin-campus" : ""),
       html: '<i data-pin="' + p.id + '"></i>',
-      iconSize: [36, 36],
-      iconAnchor: [18, 18],
-      popupAnchor: [0, -16]
+      iconSize: [44, 44],
+      iconAnchor: [22, 22],
+      popupAnchor: [0, -20]
     });
   }
 
@@ -136,19 +136,31 @@
   /* 弹窗可见性兜底：卡片被滚到视口中央后，气泡可能落到屏幕外。
      延迟到平滑滚动落定（约 600ms）再量，只滚「露不出来」的那点距离，不会二次跳远。 */
   var revealTimer = 0;
-  function revealPopup(pop) {
+  function revealPopup(pop, map) {
     clearTimeout(revealTimer);
     revealTimer = setTimeout(function () {
       var pn = pop && pop.getElement ? pop.getElement() : null;
       if (!pn || !pn.isConnected) return;
+      var pad = 10;                                  /* 气泡和屏幕边缘之间留 10px，不贴边 */
       var r = pn.getBoundingClientRect();
       var vw = window.innerWidth || document.documentElement.clientWidth;
       var vh = window.innerHeight || document.documentElement.clientHeight;
-      if (r.top < 0 || r.bottom > vh || r.left < 0 || r.right > vw) {
-        pn.scrollIntoView({
-          block: "nearest", inline: "nearest",
-          behavior: reduceMotion ? "auto" : "smooth"
-        });
+
+      /* 纵向：气泡超出视口上下沿就补最小滚动量（scrollIntoView(nearest) 会留 1px 出血） */
+      var dy = 0;
+      if (r.bottom > vh - pad) dy = r.bottom - vh + pad;
+      else if (r.top < pad) dy = r.top - pad;
+      if (dy) {
+        if (window.scrollBy) window.scrollBy({ top: dy, left: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        else window.scrollTo(window.pageXOffset, (window.pageYOffset || 0) + dy);
+      }
+
+      /* 横向：页面没有横向滚动条，只能让地图自己平移 */
+      var dx = 0;
+      if (r.right > vw - pad) dx = r.right - vw + pad;
+      else if (r.left < pad) dx = r.left - pad;
+      if (dx && map && map.panBy) {
+        map.panBy([dx, 0], { animate: !reduceMotion });
       }
     }, 640);
   }
@@ -213,6 +225,29 @@
       /* 移动端走 tap，桌面端走 click，两个都绑、内部去重，两端行为一致 */
       mk.on("tap click", activate);
 
+      /* 第三层兜底：手指抬起即开（pointerup）。
+         页面刚平滑滚动过 / 正在动画时，浏览器可能不派发合成 click，表现为「点了没反应」。
+         这里只要位移 < 14px、按住 < 800ms 就直接当点击处理；activate 内部有 400ms 去重，
+         不会和随后到来的 click 重复打开。 */
+      (function () {
+        var el = mk.getElement && mk.getElement();
+        if (!el || !el.addEventListener) return;
+        var sx = 0, sy = 0, st = 0, moved = false;
+        el.addEventListener("pointerdown", function (e) {
+          if (e.pointerType === "mouse") return;
+          sx = e.clientX; sy = e.clientY; st = Date.now(); moved = false;
+        }, { passive: true });
+        el.addEventListener("pointermove", function (e) {
+          if (e.pointerType === "mouse") return;
+          if (Math.abs(e.clientX - sx) > 14 || Math.abs(e.clientY - sy) > 14) moved = true;
+        }, { passive: true });
+        el.addEventListener("pointerup", function (e) {
+          if (e.pointerType === "mouse" || moved) return;
+          if (Date.now() - st > 800) return;
+          activate({ originalEvent: e });
+        }, { passive: true });
+      })();
+
       var it = {
         id: p.id,
         ll: L.latLng(p.lat, p.lng),         /* 真坐标，任何情况下都不改 */
@@ -253,7 +288,7 @@
         animate: !reduceMotion
       });
       /* 气泡被页面滚出视口就等于没打开：等「滚到卡片」的平滑滚动落定后再补一次最小滚动 */
-      revealPopup(e.popup);
+      revealPopup(e.popup, map);
     });
 
     /* 初始视野：全部点位进画面，单点时给个合适级别 */
@@ -503,5 +538,6 @@
   } else {
     tick();
   }
-  window.addEventListener("load", boot, { once: true });
+  if (document.readyState === "complete") { boot(); }
+  else { window.addEventListener("load", boot, { once: true }); }
 })();
