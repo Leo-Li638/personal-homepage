@@ -1,0 +1,120 @@
+/* ==========================================================================
+ * gta-campus.css — GTA 暗黑霓虹校园地图独立页样式（仅由 gta-campus.html 引用）
+ * 瓦片滤镜由 colorfilter 插件作用于瓦片层容器，本文件不对 .leaflet-tile
+ * 写任何 filter 规则；文件只在本页加载，无需额外命名空间。
+ * ========================================================================== */
+:root{
+  --pink:#ff2d95;
+  --cyan:#00e5ff;
+  --yellow:#ffd400;
+  --green:#39ff14;
+  --purple:#c56cff;
+  --ink:#05060f;
+  --panel:rgba(8,10,24,.82);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;height:100%;width:100%;overflow:hidden;background:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;color:#dfe6ff;}
+#map{position:absolute;inset:0;background:#070812;font-family:inherit;touch-action:none;outline:0;}
+
+/* 暗黑霓虹：容器底色兜瓦片空隙 */
+.leaflet-container a{color:var(--cyan);}
+
+/* 自定义 FX pane：z-index 500，夹在 tilePane(200) 与 markerPane(600) 之间，不拦截任何事件 */
+.leaflet-fx-pane{z-index:500 !important;pointer-events:none !important;}
+.gta-fx{
+  position:absolute;left:-10000px;top:-10000px;width:20000px;height:20000px;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at center, rgba(2,3,12,0) 52%, rgba(2,3,12,.68) 100%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.26) 0 1px, rgba(0,0,0,0) 1px 3px);
+}
+
+/* divIcon 霓虹 blip（纯 CSS + 内联 SVG，不依赖外部图片） */
+.gta-blip{position:relative;width:38px;height:38px;transform:translateZ(0);}
+.blip-core{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  width:34px;height:34px;margin:2px;border-radius:50%;
+  background:rgba(6,8,20,.88);border:2px solid var(--blip);
+  box-shadow:0 0 8px var(--blip),0 0 18px var(--blip),inset 0 0 8px rgba(255,255,255,.12);
+  color:var(--blip);
+}
+.blip-core svg{width:19px;height:19px;display:block;filter:drop-shadow(0 0 3px var(--blip));}
+.blip-pulse{
+  position:absolute;left:2px;top:2px;width:34px;height:34px;border-radius:50%;
+  border:2px solid var(--blip);opacity:.75;pointer-events:none;
+  animation:gtaBlipPulse 1.9s ease-out infinite;
+}
+@keyframes gtaBlipPulse{0%{transform:scale(.75);opacity:.8;}70%{transform:scale(1.9);opacity:0;}100%{opacity:0;}}
+.blip-label{
+  position:absolute;left:50%;top:38px;transform:translateX(-50%);
+  white-space:nowrap;font-size:11px;letter-spacing:1px;font-weight:700;color:#eef2ff;
+  text-shadow:0 0 4px var(--blip),0 0 9px rgba(0,0,0,.95);pointer-events:none;
+}
+.leaflet-marker-icon{will-change:transform;}
+
+/* 弹窗 */
+.leaflet-popup-content-wrapper{
+  background:var(--panel);color:#dfe6ff;border:1px solid var(--accent,var(--cyan));
+  border-radius:10px;box-shadow:0 0 16px rgba(0,229,255,.18),0 0 26px var(--accent-glow,rgba(0,229,255,.25));
+  backdrop-filter:blur(4px);
+}
+.leaflet-popup-content{margin:12px 14px;line-height:1.55;font-size:13px;min-width:170px;}
+.leaflet-popup-content h3{margin:0 0 6px;font-size:15px;letter-spacing:1px;color:var(--accent,var(--cyan));
+  text-shadow:0 0 8px var(--accent-glow,rgba(0,229,255,.6));}
+.leaflet-popup-content p{margin:0;color:#aeb8dd;font-size:12px;}
+.leaflet-popup-tip{background:rgba(8,10,24,.92);border:1px solid var(--accent,var(--cyan));box-shadow:none;}
+.leaflet-popup-close-button{color:var(--accent,var(--cyan)) !important;}
+.leaflet-popup-close-button:hover{color:#fff !important;}
+.pp-pink{--accent:var(--pink);--accent-glow:rgba(255,45,149,.45);}
+.pp-cyan{--accent:var(--cyan);--accent-glow:rgba(0,229,255,.4);}
+.pp-yellow{--accent:var(--yellow);--accent-glow:rgba(255,212,0,.4);}
+.pp-green{--accent:var(--green);--accent-glow:rgba(57,255,20,.4);}
+.pp-purple{--accent:var(--purple);--accent-glow:rgba(197,108,255,.4);}
+
+/* 控件 */
+.leaflet-bar{border:none;box-shadow:0 0 12px rgba(0,229,255,.22);}
+.leaflet-bar a{background:rgba(8,10,24,.9);color:var(--cyan);
+  border-bottom:1px solid rgba(0,229,255,.28);width:38px;height:38px;line-height:38px;font-size:18px;}
+.leaflet-bar a:hover{background:#141a38;color:var(--pink);}
+.leaflet-control-attribution{background:rgba(5,6,15,.72) !important;color:#7b88b5 !important;font-size:10px;}
+.leaflet-control-attribution a{color:var(--cyan) !important;}
+.leaflet-control-zoom{margin-top:14px;}
+
+/* HUD */
+.hud{position:absolute;z-index:1000;background:var(--panel);
+  border:1px solid rgba(0,229,255,.35);border-radius:12px;
+  box-shadow:0 0 18px rgba(0,229,255,.14);backdrop-filter:blur(6px);}
+.hud-top{left:14px;top:14px;padding:10px 16px;pointer-events:none;}
+.hud-top h1{margin:0;font-size:22px;font-weight:900;font-style:italic;letter-spacing:2px;line-height:1.1;
+  color:#fff;text-shadow:0 0 8px var(--pink),0 0 18px rgba(255,45,149,.55);}
+.hud-top h1 span{color:#fff;text-shadow:0 0 8px var(--cyan),0 0 18px rgba(0,229,255,.55);margin-left:7px;}
+.hud-top p{margin:3px 0 0;font-size:10px;letter-spacing:3px;color:#8fa0d4;}
+
+.legend{right:14px;bottom:26px;padding:0;width:178px;overflow:hidden;}
+.legend button{width:100%;border:0;background:transparent;color:var(--cyan);font-weight:700;
+  letter-spacing:2px;font-size:13px;padding:10px 12px;text-align:left;cursor:pointer;font-family:inherit;}
+.legend ul{list-style:none;margin:0;padding:4px 10px 10px;}
+.legend.collapsed ul{display:none;}
+.legend li{display:flex;align-items:center;gap:9px;padding:7px 4px;font-size:12.5px;cursor:pointer;
+  border-radius:7px;color:#c8d1f4;}
+.legend li:hover,.legend li.active{background:rgba(0,229,255,.09);color:#fff;}
+.legend .dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px;background:var(--d);
+  box-shadow:0 0 7px var(--d);}
+
+.hud-btn{position:absolute;z-index:1000;right:14px;top:14px;width:auto;min-width:64px;height:40px;
+  padding:0 14px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;
+  letter-spacing:1px;color:var(--cyan);background:var(--panel);
+  border:1px solid rgba(0,229,255,.45);box-shadow:0 0 12px rgba(0,229,255,.18);}
+.hud-btn:active{color:var(--pink);border-color:var(--pink);}
+
+@media (max-width:640px){
+  .hud-top{padding:8px 12px;}
+  .hud-top h1{font-size:17px;}
+  .hud-top p{font-size:9px;letter-spacing:2px;}
+  .legend{width:148px;right:10px;bottom:18px;}
+  .legend ul{padding-bottom:8px;}
+  .legend li{font-size:12px;padding:6px 4px;}
+  .hud-btn{right:10px;top:10px;height:36px;font-size:12px;}
+  .leaflet-popup-content{min-width:150px;max-width:62vw;}
+}
