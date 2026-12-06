@@ -15,9 +15,9 @@
   body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;}
   a{color:inherit;}
   .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
-    padding:104px 24px 72px;background-image:url(/assets/mondstadt-hero.avif);
+    padding:104px 24px 72px;background-image:image-set(url(/assets/hero-1280.webp) type("image/webp"),url(/assets/hero-1280.jpg) type("image/jpeg"));
     background-size:cover;background-position:center 30%;background-repeat:no-repeat;isolation:isolate;}
-  @media (max-width:640px){.hero{background-image:url(/assets/mondstadt-hero-small.avif);}}
+  @media (max-width:640px){.hero{background-image:image-set(url(/assets/hero-640.webp) type("image/webp"),url(/assets/hero-640.jpg) type("image/jpeg"));}}
   .hero::before{content:"";position:absolute;inset:0;z-index:-1;
     background:linear-gradient(102deg,rgba(247,250,245,.95) 0%,rgba(247,250,245,.88) 34%,rgba(247,250,245,.5) 62%,rgba(247,250,245,.16) 100%);}
   @media (prefers-color-scheme: dark){

@@ -9,6 +9,14 @@
   (function(){
     var c = navigator.connection || {};
     if(c.saveData || /^(slow-2g|2g)$/.test(c.effectiveType || '')) return;
+
+    /* 手机 / 窄屏 / 触屏默认不预取：tech.html 压缩后仍有 310KB，
+       在没有「悬停即点击」的大屏上，预取的命中率远低于它占用的流量。
+       大屏 + 快网 + 空闲时才预取，点击后依然秒开。 */
+    var narrow = window.matchMedia && window.matchMedia('(max-width: 860px)').matches;
+    var coarse = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    if(narrow || coarse) return;
+    if(c.effectiveType && !/^(3g|4g)$/.test(c.effectiveType)) return;
     function add(){
       if(document.querySelector('link[rel="prefetch"][href="/tech.html"]')) return;
       var l = document.createElement('link');
