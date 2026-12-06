@@ -10,6 +10,24 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305060f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%2300e5ff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/css/gta-campus.css">
+<meta name="description" content="GTA CAMPUS：暗黑霓虹风格的长春师范大学校园互动地图，基于 Leaflet 与高德瓦片，标记校园主要地点，桌面端与移动端均可触控浏览。">
+<link rel="canonical" href="https://xn--4gq.chat/gta-campus.html">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://xn--4gq.chat/gta-campus.html#page",
+  "name": "GTA CAMPUS · 霓虹校园地图",
+  "url": "https://xn--4gq.chat/gta-campus.html",
+  "description": "暗黑霓虹风格的长春师范大学校园互动地图，基于 Leaflet 与高德瓦片，标记校园主要地点，支持桌面端与移动端触控浏览。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "author": { "@id": "https://xn--4gq.chat/#person" },
+  "isPartOf": { "@id": "https://xn--4gq.chat/#website" }
+}
+</script>
 </head>
 <body>
 
@@ -31,6 +49,29 @@
   background:#05060f;color:#ff2d95;text-align:center;padding:30px;font-size:14px;line-height:1.8;">
   地图脚本加载失败<br>Leaflet 或滤镜插件缺失，请检查 assets/ 路径
 </div>
+
+<details class="gta-info">
+  <summary>关于这张地图 ▸</summary>
+  <div class="gta-info-body">
+    <h2>GTA CAMPUS · 霓虹校园地图说明</h2>
+    <p>这是一张把长春师范大学校园放进 GTA（侠盗猎车手）视觉语言里的互动地图：底图采用高德地图道路瓦片，通过 Leaflet 的瓦片滤镜插件压成暗黑夜市色调，道路与建筑保留可辨认的真实轮廓，标记点则用游戏 UI 风格的霓虹图标重新设计。页面为纯静态前端实现，不需要登录，也不收集访客位置信息。</p>
+    <h3>操作方式</h3>
+    <p>电脑端：按住鼠标拖拽移动视野，滚轮缩放，点击彩色标记弹出地点卡片，右上角「中心」按钮可一键回到校园中心视角。手机端：单指拖拽、双指捏合缩放，轻触标记即可弹出卡片；触摸热区不小于 44 像素，单手也能点中。</p>
+    <h3>地图上的五个标记</h3>
+    <ul>
+      <li>安全屋：任务结束后的藏身点，进入即可保存进度、甩掉追兵。</li>
+      <li>图书馆：情报检索中枢，安静区域，开火会触发通缉热度。</li>
+      <li>食堂：补给点，回血套餐与能量饮料，营业时段人多眼杂。</li>
+      <li>体育场：开放地形，适合载具追逐与耐力挑战，掩体稀少。</li>
+      <li>西门：校区西侧出入口，接驳主干道，撤离路线起点。</li>
+    </ul>
+    <h3>坐标与命名说明</h3>
+    <p>标记名称为游戏化创意命名，不代表学校官方地点称谓。其中西门使用实测坐标，其余四个标记目前按校园中心相对位置摆位，作为视觉演示，后续会逐个校准到真实建筑坐标。底图瓦片版权归高德地图所有，本页仅作个人学习与前端技术演示用途。</p>
+    <h3>技术实现</h3>
+    <p>地图引擎为 Leaflet 1.9.4，暗色滤镜基于 leaflet-tilelayer-colorfilter 1.2.5，滤镜只挂在瓦片图层，不影响弹窗与控件；所有脚本与样式均在本站 assets 目录本地托管，无外部 JS 依赖。</p>
+    <p class="gta-info-back"><a href="/">返回一.chat 首页</a> · <a href="/tech.html">技术主页</a></p>
+  </div>
+</details>
 
 <!-- 加载顺序固定：Leaflet 1.9.4 → colorfilter 1.2.5 插件 → 本页逻辑 -->
 <script src="assets/leaflet/leaflet.js"></script>

@@ -1,5 +1,6 @@
 # 一.chat · robots.txt
 # 内容站，欢迎搜索引擎与 AI 爬虫抓取（含生成式引擎）。
+# 机器可读摘要：https://xn--4gq.chat/llms.txt
 
 User-agent: *
 Allow: /
@@ -8,10 +9,31 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
+User-agent: Googlebot-Image
+Allow: /
+
 User-agent: Bingbot
 Allow: /
 
 User-agent: Baiduspider
+Allow: /
+
+User-agent: Baiduspider-render
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+User-agent: PetalBot
+Allow: /
+
+User-agent: Applebot
 Allow: /
 
 # —— AI / 生成式引擎（GEO：让内容可被引用）——
@@ -28,6 +50,9 @@ User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-Web
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: anthropic-ai
@@ -60,10 +85,22 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
+User-agent: MistralAI-User
+Allow: /
+
 User-agent: Meta-ExternalAgent
 Allow: /
 
+User-agent: Meta-ExternalFetcher
+Allow: /
+
 User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: ImagesiftBot
 Allow: /
 
 Sitemap: https://xn--4gq.chat/sitemap.xml
