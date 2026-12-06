@@ -152,6 +152,19 @@ async function run() {
       await sleep(1200);
       await evl('window.scrollTo(0,0)');
       const tag = `${pg.name}-${vp.name}`;
+      /* 地图是懒加载的（assets/js/map-loader.js 用 IntersectionObserver 注入 Leaflet）：
+         先滚到 #cityMapBlock 触发注入并等 pins 出现，再回到顶部取数。 */
+      if (pg.name === 'index') {
+        await evl(`(() => { const b = document.getElementById('cityMapBlock'); if (b) b.scrollIntoView({ block: 'center' }); })()`);
+        for (let i = 0; i < 40; i++) {
+          if (await evl(`document.querySelectorAll('[data-city-map] .cm-pin').length > 0`)) break;
+          await sleep(150);
+        }
+        await sleep(500);
+        await shotEl(`${pg.name}-${vp.name}-citymap`, '#cityMapBlock').catch(() => {});
+        await evl('window.scrollTo(0,0)');
+        await sleep(300);
+      }
       const info = await evl(`(() => ({
         title: document.title,
         scrollWidth: document.documentElement.scrollWidth,
@@ -170,7 +183,6 @@ async function run() {
       }))()`);
       await shot(`${pg.name}-${vp.name}-full`);
       if (pg.name === 'index') {
-        await shotEl(`${pg.name}-${vp.name}-citymap`, '#cityMapBlock').catch(() => {});
         await shotEl(`${pg.name}-${vp.name}-cities`, '#cities').catch(() => {});
       }
       const errs = consoleErrors.slice();
