@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>把扫楼当三角洲玩：一份给一线销售的「搜打撤」打法，AI 是你的队友 · 李玉涛的个人主页</title>
+<meta name="description" content="Salesforce 刚发布 Hunter，探迹把拓客装进对话框；而你还在一栋楼一栋楼地敲门——那就把每栋楼当成一局三角洲行动来打">
+<link rel="canonical" href="https://xn--4gq.chat/posts/sweepline-as-delta-force.html">
+<meta property="og:title" content="把扫楼当三角洲玩：一份给一线销售的「搜打撤」打法，AI 是你的队友">
+<meta property="og:description" content="Salesforce 刚发布 Hunter，探迹把拓客装进对话框；而你还在一栋楼一栋楼地敲门——那就把每栋楼当成一局三角洲行动来打">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://xn--4gq.chat/posts/sweepline-as-delta-force.html">
+<meta name="author" content="李玉涛（Leo）">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting",
+"headline":"把扫楼当三角洲玩：一份给一线销售的「搜打撤」打法，AI 是你的队友","description":"Salesforce 刚发布 Hunter，探迹把拓客装进对话框；而你还在一栋楼一栋楼地敲门——那就把每栋楼当成一局三角洲行动来打",
+"author":{"@type":"Person","name":"李玉涛（Leo）","url":"https://xn--4gq.chat"},
+"datePublished":"2026-12-13","dateModified":"2026-12-13",
+"mainEntityOfPage":{"@type":"WebPage","@id":"https://xn--4gq.chat/posts/sweepline-as-delta-force.html"},
+"publisher":{"@type":"Person","name":"李玉涛（Leo）","url":"https://xn--4gq.chat"}}
+</script>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;
+  --brand:#2563eb;--brand2:#0ea5e9;--tag:#eef2ff;--code:#f3f4f6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:820px;margin:0 auto;padding:24px 20px 70px;}
+.back{display:inline-block;color:var(--brand);text-decoration:none;font-size:14px;margin-bottom:16px;}
+.back:hover{text-decoration:underline;}
+header.hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:18px;
+  padding:32px 28px;box-shadow:0 8px 24px rgba(37,99,235,.18);}
+header.hero h1{font-size:26px;line-height:1.45;letter-spacing:.5px;}
+header.hero .sub{margin-top:10px;opacity:.95;font-size:15px;}
+header.hero .meta{margin-top:16px;font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 14px;}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;
+  margin-top:22px;box-shadow:0 2px 8px rgba(0,0,0,.03);}
+  .paper h1{font-size:22px;margin:38px 0 14px;padding:14px 0 0;border-top:3px solid var(--brand);
+  color:#111827;letter-spacing:.3px;}
+  .paper h1:first-of-type{border-top:0;margin-top:0;padding-top:0;font-size:24px;}
+  .paper h2{font-size:19px;margin:30px 0 10px;padding-left:11px;border-left:4px solid var(--brand);}
+.paper h3{font-size:16px;margin:22px 0 8px;color:#374151;}
+.paper p{margin:12px 0;font-size:15.5px;}
+.paper ul,.paper ol{margin:12px 0 12px 26px;font-size:15.5px;}
+.paper li{margin:6px 0;}
+.paper blockquote{margin:16px 0;padding:14px 18px;background:#f8fafc;border-left:4px solid var(--brand2);
+  border-radius:0 10px 10px 0;color:#475569;font-size:15px;}
+.paper blockquote p{margin:6px 0;}
+.paper a{color:var(--brand);text-decoration:none;border-bottom:1px solid #bfdbfe;}
+.paper a:hover{border-bottom-color:var(--brand);}
+.paper code{background:var(--code);padding:2px 6px;border-radius:5px;font-size:13.5px;
+  font-family:"SFMono-Regular",Consolas,monospace;color:#b91c1c;}
+.paper pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:11px;overflow-x:auto;
+  margin:16px 0;font-size:13.5px;line-height:1.7;}
+.paper pre code{background:none;color:inherit;padding:0;font-size:13.5px;}
+.paper table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;}
+.paper th,.paper td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;}
+.paper th{background:#f8fafc;font-weight:600;}
+.paper hr{border:0;border-top:1px solid var(--line);margin:30px 0;}
+.paper img{max-width:100%;border-radius:10px;}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:20px;}
+.toc summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--brand);}
+.toc ol{margin:12px 0 0 22px;font-size:14.5px;}
+.toc li{margin:5px 0;}
+.toc a{color:#374151;text-decoration:none;}
+.toc a:hover{color:var(--brand);}
+footer{margin-top:34px;text-align:center;color:var(--sub);font-size:13px;line-height:2;}
+footer a{color:var(--brand);text-decoration:none;}
+@media(max-width:640px){.paper{padding:22px 18px;}.paper h1{font-size:20px;}.paper h2{font-size:17px;}
+  header.hero h1{font-size:21px;}.paper table{font-size:13.5px;}.paper th,.paper td{padding:7px 9px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; 返回主页</a>
+  <header class="hero">
+    <h1>把扫楼当三角洲玩：一份给一线销售的「搜打撤」打法，AI 是你的队友</h1>
+    <div class="sub">Salesforce 刚发布 Hunter，探迹把拓客装进对话框；而你还在一栋楼一栋楼地敲门——那就把每栋楼当成一局三角洲行动来打</div>
+    <div class="meta">
+      <span>作者：李玉涛（Leo）</span>
+      <span>发布：2026-12-13</span>
+      <span>一.chat</span>
+    </div>
+  </header>
+  <details class="toc" open><summary>目录</summary><ol><li style="margin-left:0px"><a href="#s-一-术语对照表-扫楼-搜打撤">一、术语对照表：扫楼 ↔ 搜打撤</a></li><li style="margin-left:0px"><a href="#s-二-为什么是现在-agent-时代-一线更要用-ai-改装备">二、为什么是现在：Agent 时代，一线更要用 AI 改装备</a></li><li style="margin-left:0px"><a href="#s-三-开局配装-别什么都带">三、开局配装：别什么都带</a></li><li style="margin-left:0px"><a href="#s-四-一局的打法-把-40-分赛点制搬进扫楼">四、一局的打法：把 40 分赛点制搬进扫楼</a></li><li style="margin-left:0px"><a href="#s-五-撤离判断-三条必须走的红线">五、撤离判断：三条必须走的红线</a></li><li style="margin-left:0px"><a href="#s-六-战后结算-ai-是你的战报官">六、战后结算：AI 是你的战报官</a></li><li style="margin-left:0px"><a href="#s-faq">FAQ</a></li></ol></details>
+  <article class="paper">
+<p>12 月 7 日，Salesforce 发布了它的 AI 销售智能体 Hunter，号称「每一步都替你推动订单」；8 月底，探迹的拓客 Agent 完成升级，官方说法是「用一个对话框重构销售全链条」。资本和大厂都在讲 Agent 故事，可你明天早上还是要背电脑包、拿传单，从 1 楼敲到 10 楼。</p>
+<p>这不是两件事。<strong>扫楼就是一局「搜打撤」</strong>：进楼是进图，找客户是索敌，签单是破译曼德尔砖，被保安请出去是被击倒，连续被拒后体面撤退就是撤离。差别只在于——三角洲的高手都懂一个道理：<strong>装备不对、没有情报、不会撤离的人，带再贵的枪也是白给。</strong></p>
+<p>这篇文章把扫楼拆成一局三角洲行动，给你一套可执行的「搜打撤」打法，AI 装备清单直接抄。</p>
+<p><h## id="s-一-术语对照表-扫楼-搜打撤">一、术语对照表：扫楼 ↔ 搜打撤</h##></p>
+<table>
+<thead>
+<tr>
+<th>三角洲行动</th>
+<th>扫楼地推</th>
+<th>关键动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开局配装</td>
+<td>出门前的准备</td>
+<td>传单、样机、名片、话术，一样别多</td>
+</tr>
+<tr>
+<td>进图（搜集情报）</td>
+<td>踩点：这栋楼有几层、什么业态、前台拦不拦</td>
+<td>先查企查查/地图标注，别裸奔进楼</td>
+</tr>
+<tr>
+<td>索敌</td>
+<td>找到「有权拍板的人」</td>
+<td>前台、保安都是小兵，决策人是 BOSS</td>
+</tr>
+<tr>
+<td>搜刮物资</td>
+<td>收集有效线索：微信、手机号、需求一句话</td>
+<td>拿不到微信=这趟白搜</td>
+</tr>
+<tr>
+<td>曼德尔砖（高价值目标）</td>
+<td>当场成交 / 约到下次演示</td>
+<td>全场最值钱，值得你花最多时间</td>
+</tr>
+<tr>
+<td>被击倒</td>
+<td>被拒绝、被保安赶、被放鸽子</td>
+<td>正常掉血，别上头</td>
+</tr>
+<tr>
+<td>撤离点</td>
+<td>体面结束本轮：「资料放您这，我加您微信」</td>
+<td>撤得出来，下一局才有得打</td>
+</tr>
+<tr>
+<td>挂了（装备全丢）</td>
+<td>硬磨一个没意向的客户，耗光整栋楼的时间</td>
+<td>这是真输</td>
+</tr>
+</tbody>
+</table>
+<p>看出来了吗：扫楼的失败，从来不是因为「被拒绝」，而是因为<strong>在错误的楼层、对错误的人、耗了太久</strong>。</p>
+<p><h## id="s-二-为什么是现在-agent-时代-一线更要用-ai-改装备">二、为什么是现在：Agent 时代，一线更要用 AI 改装备</h##></p>
+<p>2026 年被业内称为 Agent 元年。新浪财经 9 月的报道标题很直白：《Agent 时代，销售的全链条正在被一个对话框重构》。探迹的拓客 Agent 让你用自然语言问出「深圳做跨境电商、最近扩招的公司」，ZigoAI 这类 2026 年新成立的公司甚至专门做「AI 接手私域跟进」。</p>
+<p>但注意：<strong>这些工具解决的是「线索从哪来」，解决不了「你现在站在 7 楼前台该怎么开口」。</strong></p>
+<p>一线扫楼的人不需要被 Agent 取代，需要的是把 Agent 当队友：</p>
+<ul>
+<li><strong>进图前问情报</strong>：「列出这栋楼里最可能采购的 5 类公司，以及各自的痛点话术」——WorkBuddy 这类办公 AI 助手一句话就能生成；</li>
+<li><strong>战斗中抄作业</strong>：被拒绝后马上换打法，「客户说『我们有供应商了』，给我三句不油腻的回应」；</li>
+<li><strong>撤退后做结算</strong>：把今天 30 次对话的录音转写丢给 AI，让它标出「哪三句说对了、哪三句把天聊死了」。</li>
+</ul>
+<p>大厂的 Hunter 是给有 CRM 的大团队用的；你的「Hunter」是兜里那台手机加一个会说话的 AI。</p>
+<p><h## id="s-三-开局配装-别什么都带">三、开局配装：别什么都带</h##></p>
+<p>一局三角洲，老手的背包是按「本局打法」配的。扫楼同理：</p>
+<ol>
+<li><strong>主武器（必带）</strong>：一页 A4 的价值主张——「我是谁、能帮你省多少钱/多赚多少钱、证据是什么」，三句话讲完；</li>
+<li><strong>弹药（必带）</strong>：三个行业案例，分别对应这栋楼里占比最高的业态；</li>
+<li><strong>投掷物（选带）</strong>：二维码立牌，扫了自动发案例 PDF，比递传单体面；</li>
+<li><strong>医疗包（必带）</strong>：被拒三次后用的「撤退话术」——「没关系，资料我留一份，您哪天有兴趣扫这个码」；</li>
+<li><strong>不要带</strong>：超过两种产品、超过五页的彩页、以及「今天必须成交」的心态。</li>
+</ol>
+<p>配装原则只有一条：<strong>背包越轻，你能爬的楼层越多。</strong></p>
+<p><h## id="s-四-一局的打法-把-40-分赛点制搬进扫楼">四、一局的打法：把 40 分赛点制搬进扫楼</h##></p>
+<p>三角洲 2026 夏季赛最值得抄的，是它的「积分赛点制」：击败对手 +1 分、搜集 200 万物资成功撤出 +1 分、破译曼德尔砖 12–20 分，累计 40 分进赛点，之后再破一块砖直接获胜。</p>
+<p>翻译成扫楼，你的一局（一栋楼）计分是：</p>
+<ul>
+<li>有效对话（聊满 1 分钟以上）：<strong>+1 分/户</strong></li>
+<li>加到微信：<strong>+2 分/户</strong></li>
+<li>约到演示或留有效需求：<strong>+5 分/户</strong></li>
+<li>当场成交或明确转介绍：<strong>+15 分（曼德尔砖）</strong></li>
+</ul>
+<p>一栋楼 10 层，每层 3 户，你的赛点是 <strong>40 分</strong>。这样做的好处是：你不再用「签没签单」折磨自己，而是用「分数到没到」管理自己——<strong>分数是过程量，签单只是分数够了以后的副产品。</strong></p>
+<p><h## id="s-五-撤离判断-三条必须走的红线">五、撤离判断：三条必须走的红线</h##></p>
+<p>搜打撤的核心不是「搜」，是「撤」。以下三条出现任意一条，立刻执行撤离流程：</p>
+<ol>
+<li><strong>连续 5 户有效对话为 0</strong>——这层楼的业态不对，直接下楼换栋，别恋战；</li>
+<li><strong>决策人不在且前台开始不耐烦</strong>——留微信，撤，回头让 AI 帮你写跟进消息；</li>
+<li><strong>时间到（给自己设死线，比如 90 分钟）</strong>——到点无条件撤，把时间留给复盘。</li>
+</ol>
+<p>撤退话术照抄：「今天不占用您时间，资料我放前台一份，扫这个码能看两个同行业的案例，方便时您看看。」——<strong>撤得体面，下一局才有入口。</strong></p>
+<p><h## id="s-六-战后结算-ai-是你的战报官">六、战后结算：AI 是你的战报官</h##></p>
+<p>回家路上花 10 分钟，做三件事：</p>
+<ol>
+<li>把今天所有对话要点（手机备忘录或录音转写）丢给 AI：「按『有效/无效/可跟进』分类，统计分数」；</li>
+<li>让 AI 对比昨天：「我今天哪句话的成交率最高？明天保留哪三句？」；</li>
+<li>让 AI 生成明天的进图情报：「明天去 XX 大厦，根据上次的业态，给我配三个案例和开场白」。</li>
+</ol>
+<p>三角洲打完看结算界面，扫楼打完看 AI 战报。<strong>没有复盘的扫楼，只是换个姿势重复昨天的白给。</strong></p>
+<p><h## id="s-faq">FAQ</h##></p>
+<p><strong>问：我脸皮薄，被拒绝就难受，这套打法能解决吗？</strong>
+能。赛点制把「被拒绝」拆成了无关紧要的 -0 分——拒绝不扣分，只有无效耗时才扣分（挤占了你拿分的时间）。你的目标从「求他买」变成「攒够 40 分」，心态会完全不一样。</p>
+<p><strong>问：AI 生成的话术听起来很假怎么办？</strong>
+让 AI 模仿你自己的原话风格：先把你说得最顺的三段录音转写发给它，说「按这个语气改写」。假话术的根源是你没说自己的话，AI 只是笔。</p>
+<p><strong>问：扫楼还需要带纸质资料吗？</strong>
+带，但只带一页。纸质资料的作用是「留在前台的钩子」，不是阅读材料——阅读发生在你走了以后的微信里。</p>
+<p><strong>问：这和探迹、Hunter 那些大工具冲突吗？</strong>
+不冲突，它们是「线索层」，你是「转化层」。等你的成单量大到记不过来，再把微信里的客户同步进这类工具，那时你已经是销冠了。</p>
+<p><strong>问：一局到底多长时间合适？</strong>
+90 分钟，对应一栋 10 层写字楼。到点就撤，把复盘和情报留给 AI——<strong>时间管理才是扫楼真正的装备。</strong></p>
+<p>相关阅读：<a href="https://xn--4gq.chat/posts/sales-ai-fullstack-lottery-love.html">销售加 AI，会卖会做会装</a> · <a href="https://xn--4gq.chat/posts/ai-automation-hack-your-industry.html">把你的行业装进 AI 时代</a> · <a href="https://xn--4gq.chat/posts/google-workspace-mcp-mandate.html">Google 强制 MCP：2027 年 2 月起你的 AI Agent 该迁移到哪</a></p>
+  </article>
+  <footer>
+    © 2026 李玉涛 · <a href="https://xn--4gq.chat">一.chat</a> · 本文采用 CC BY-NC-SA 4.0 协议，转载请注明出处
+  </footer>
+</div>
+</body>
+</html>

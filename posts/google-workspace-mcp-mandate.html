@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google 下死命令：2027 年 2 月 1 日起，AI Agent 碰 Gmail 和 Drive 只准走 MCP · 李玉涛的个人主页</title>
+<meta name="description" content="Workspace AI Tools Addendum 解析——专用 Agent 身份、敏感操作人工确认、数据三条红线，独立开发者与办公 AI 用户的应对清单。">
+<link rel="canonical" href="https://xn--4gq.chat/posts/google-workspace-mcp-mandate.html">
+<meta property="og:title" content="Google 下死命令：2027 年 2 月 1 日起，AI Agent 碰 Gmail 和 Drive 只准走 MCP">
+<meta property="og:description" content="Workspace AI Tools Addendum 解析——专用 Agent 身份、敏感操作人工确认、数据三条红线，独立开发者与办公 AI 用户的应对清单。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://xn--4gq.chat/posts/google-workspace-mcp-mandate.html">
+<meta name="author" content="李玉涛（Leo）">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting",
+"headline":"Google 下死命令：2027 年 2 月 1 日起，AI Agent 碰 Gmail 和 Drive 只准走 MCP","description":"Workspace AI Tools Addendum 解析——专用 Agent 身份、敏感操作人工确认、数据三条红线，独立开发者与办公 AI 用户的应对清单。",
+"author":{"@type":"Person","name":"李玉涛（Leo）","url":"https://xn--4gq.chat"},
+"datePublished":"2026-11-26","dateModified":"2026-11-26",
+"mainEntityOfPage":{"@type":"WebPage","@id":"https://xn--4gq.chat/posts/google-workspace-mcp-mandate.html"},
+"publisher":{"@type":"Person","name":"李玉涛（Leo）","url":"https://xn--4gq.chat"}}
+</script>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;
+  --brand:#2563eb;--brand2:#0ea5e9;--tag:#eef2ff;--code:#f3f4f6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:820px;margin:0 auto;padding:24px 20px 70px;}
+.back{display:inline-block;color:var(--brand);text-decoration:none;font-size:14px;margin-bottom:16px;}
+.back:hover{text-decoration:underline;}
+header.hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:18px;
+  padding:32px 28px;box-shadow:0 8px 24px rgba(37,99,235,.18);}
+header.hero h1{font-size:26px;line-height:1.45;letter-spacing:.5px;}
+header.hero .sub{margin-top:10px;opacity:.95;font-size:15px;}
+header.hero .meta{margin-top:16px;font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 14px;}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;
+  margin-top:22px;box-shadow:0 2px 8px rgba(0,0,0,.03);}
+  .paper h1{font-size:22px;margin:38px 0 14px;padding:14px 0 0;border-top:3px solid var(--brand);
+  color:#111827;letter-spacing:.3px;}
+  .paper h1:first-of-type{border-top:0;margin-top:0;padding-top:0;font-size:24px;}
+  .paper h2{font-size:19px;margin:30px 0 10px;padding-left:11px;border-left:4px solid var(--brand);}
+.paper h3{font-size:16px;margin:22px 0 8px;color:#374151;}
+.paper p{margin:12px 0;font-size:15.5px;}
+.paper ul,.paper ol{margin:12px 0 12px 26px;font-size:15.5px;}
+.paper li{margin:6px 0;}
+.paper blockquote{margin:16px 0;padding:14px 18px;background:#f8fafc;border-left:4px solid var(--brand2);
+  border-radius:0 10px 10px 0;color:#475569;font-size:15px;}
+.paper blockquote p{margin:6px 0;}
+.paper a{color:var(--brand);text-decoration:none;border-bottom:1px solid #bfdbfe;}
+.paper a:hover{border-bottom-color:var(--brand);}
+.paper code{background:var(--code);padding:2px 6px;border-radius:5px;font-size:13.5px;
+  font-family:"SFMono-Regular",Consolas,monospace;color:#b91c1c;}
+.paper pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:11px;overflow-x:auto;
+  margin:16px 0;font-size:13.5px;line-height:1.7;}
+.paper pre code{background:none;color:inherit;padding:0;font-size:13.5px;}
+.paper table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;}
+.paper th,.paper td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;}
+.paper th{background:#f8fafc;font-weight:600;}
+.paper hr{border:0;border-top:1px solid var(--line);margin:30px 0;}
+.paper img{max-width:100%;border-radius:10px;}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:20px;}
+.toc summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--brand);}
+.toc ol{margin:12px 0 0 22px;font-size:14.5px;}
+.toc li{margin:5px 0;}
+.toc a{color:#374151;text-decoration:none;}
+.toc a:hover{color:var(--brand);}
+footer{margin-top:34px;text-align:center;color:var(--sub);font-size:13px;line-height:2;}
+footer a{color:var(--brand);text-decoration:none;}
+@media(max-width:640px){.paper{padding:22px 18px;}.paper h1{font-size:20px;}.paper h2{font-size:17px;}
+  header.hero h1{font-size:21px;}.paper table{font-size:13.5px;}.paper th,.paper td{padding:7px 9px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; 返回主页</a>
+  <header class="hero">
+    <h1>Google 下死命令：2027 年 2 月 1 日起，AI Agent 碰 Gmail 和 Drive 只准走 MCP</h1>
+    <div class="sub">Workspace AI Tools Addendum 解析——专用 Agent 身份、敏感操作人工确认、数据三条红线，独立开发者与办公 AI 用户的应对清单。</div>
+    <div class="meta">
+      <span>作者：李玉涛（Leo）</span>
+      <span>发布：2026-11-26</span>
+      <span>一.chat</span>
+    </div>
+  </header>
+  <details class="toc" open><summary>目录</summary><ol><li style="margin-left:0px"><a href="#s-一-新规到底说了什么">一、新规到底说了什么</a></li><li style="margin-left:0px"><a href="#s-二-为什么是-mcp-anthropic-两年前埋的种子-今天长成了规矩">二、为什么是 MCP：Anthropic 两年前埋的种子，今天长成了规矩</a></li><li style="margin-left:0px"><a href="#s-三-独立开发者-2027-02-01-之前要做的四件事">三、独立开发者：2027-02-01 之前要做的四件事</a></li><li style="margin-left:0px"><a href="#s-四-办公-ai-用户-你的-ai-帮我读邮件-从此有了安全边界">四、办公 AI 用户：你的「AI 帮我读邮件」从此有了安全边界</a></li><li style="margin-left:0px"><a href="#s-五-三条判断">五、三条判断</a></li><li style="margin-left:0px"><a href="#s-faq">FAQ</a></li></ol></details>
+  <article class="paper">
+<h1>Google 下死命令：2027 年 2 月 1 日起，AI Agent 碰 Gmail 和 Drive 只准走 MCP</h1>
+<p>11 月 25 日（北京时间 26 日凌晨），Google 发布了一纸新规，值得每一个用 AI 办公、或者给 AI 做集成的人认真读一遍：</p>
+<p><strong>从 2027 年 2 月 1 日起，AI Agent 访问 Gmail、Google Drive、Docs、Sheets 这些 Workspace 数据，只准走 Google 官方的 MCP 服务器或命令行工具；直接调 REST API 的老路，对 Agent 关闭。</strong></p>
+<p>普通应用不受影响，继续用 REST API。被管的只有 Agent。</p>
+<p>这不是一次普通的接口升级。它是第一个主要生态对「AI Agent 权限边界」给出的成文法——而且给的不是建议，是最后期限：<strong>2027-02-01 技术强制，2027-04-01 配额开始计费。</strong></p>
+<p>先把新闻拆开，再说它对独立开发者和办公 AI 用户意味着什么。</p>
+<hr />
+<p><h## id="s-一-新规到底说了什么">一、新规到底说了什么</h##></p>
+<p>这次发布的核心文件叫 <strong>Workspace AI Tools Addendum</strong>（Workspace AI 工具附录），配套动作有五件：</p>
+<p><strong>1. Agent 必须走 MCP 或 CLI，不走后门。</strong>
+Google 同时把 Workspace MCP 服务器转为正式可用（GA），覆盖 Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat、Tasks 八类数据，Keep 在计划内。远程 MCP 服务器用标准 OAuth 授权，传输走 Streamable HTTP——比如 Gmail 的入口就是 <code>gmailmcp.googleapis.com/mcp/v1</code> 这样的官方端点。</p>
+<p><strong>2. Agent 要有专属身份证。</strong>
+外部 AI Agent 接入 Workspace，必须使用<strong>专用的 OAuth client ID</strong>——管理员和用户一眼能分辨「这是个 AI」，而不是混在一堆应用里。同时配套最小权限 scope 和用量配额。</p>
+<p><strong>3. 敏感操作必须人来点头。</strong>
+发邮件、改 Drive 分享权限、批量编辑——这类操作，MCP 服务器和 CLI 会强制要求用户确认。Google 官方博客的原话是：<strong>「策略检查、数据边界和人工确认，必须活在请求路径里」</strong>（Policy checks, data boundaries, and human confirmation have to live in the request path）——不是事后审计，是当场拦。</p>
+<p><strong>4. 数据三条红线，写进了合同。</strong>
+附录明确禁止三件事：<strong>永久存储原始 Workspace 数据</strong>、<strong>用这些数据训练模型</strong>、<strong>未授权的 API 抓取</strong>。连「技术信息」（向量嵌入、记忆索引、用户画像、组织图谱这类衍生物）都给了 30 天保留上限。集成断开或权限撤销时，用户数据和关联技术信息必须一并删除。</p>
+<p><strong>5. 提示注入筛查进协议层。</strong>
+Google Cloud 的 Agent Gateway 在协议层接入了 Model Armor，对 LLM、MCP、A2A 通信做提示注入筛查；出站连接默认拒绝（default-deny），Agent 身份对照 Agent Registry 校验，撤销即断。</p>
+<hr />
+<p><h## id="s-二-为什么是-mcp-anthropic-两年前埋的种子-今天长成了规矩">二、为什么是 MCP：Anthropic 两年前埋的种子，今天长成了规矩</h##></p>
+<p>回头看这条线很有意思。</p>
+<p>MCP（Model Context Protocol）是 Anthropic 在 2024 年 11 月开源的。当时没多少人当回事，觉得又是一个「模型上下文协议」。两年过去：</p>
+<ul>
+<li>OpenAI、Google、微软相继支持</li>
+<li>各大 SaaS 厂商纷纷提供官方 MCP 服务器</li>
+<li><strong>2026-11-25，Google 把它写成了强制要求</strong></li>
+</ul>
+<p>一个开源协议从「可选」变成「法定」，只用了两年。这大概是近年开源治理最成功的一次「农村包围城市」。</p>
+<p>对开发者来说，信号很明确：<strong>再押注私有集成协议，就是在跟未来的合规对着干。</strong> Google 这一纸，基本宣告了「Agent 集成 = MCP」成为行业默认答案。</p>
+<hr />
+<p><h## id="s-三-独立开发者-2027-02-01-之前要做的四件事">三、独立开发者：2027-02-01 之前要做的四件事</h##></p>
+<p>如果你在做给 AI 用的工具、Agent 集成，或者你的产品用户里有 Workspace 用户，倒计时已经开始了：</p>
+<p><strong>① 盘点你的 Agent 碰了哪些 Workspace 数据。</strong>
+Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat、Tasks——凡是 Agent 直连过 REST API 的，都要列入迁移清单。</p>
+<p><strong>② 迁移到官方 MCP 服务器。</strong>
+Google 已给出各类数据的 MCP 端点和工具参考，传输用 Streamable HTTP，授权用标准 OAuth。CLI 路线则适合本地部署的 Agent 和终端自动化，走 scoped OAuth。</p>
+<p><strong>③ 改造人工确认环节。</strong>
+敏感操作（发信、改权限、批量编辑）不能再「静默执行」。把确认 UI 做进你的产品流程——这正是「human confirmation in the request path」的要求。</p>
+<p><strong>④ 清数据红线。</strong>
+自查三件事：原始 Workspace 数据是否还在长期存着？有没有拿去训练？向量嵌入和记忆索引有没有超过 30 天？断开集成时删除逻辑是否完整？——这三条是写进合同的，不再是最佳实践。</p>
+<p>另外注意：<strong>2027-04-01 起，配额开始产生费用。</strong> 免费额度的窗口期，也是迁移窗口期。</p>
+<hr />
+<p><h## id="s-四-办公-ai-用户-你的-ai-帮我读邮件-从此有了安全边界">四、办公 AI 用户：你的「AI 帮我读邮件」从此有了安全边界</h##></p>
+<p>这条新闻对普通办公用户其实是好消息。</p>
+<p>以前你把邮箱授权给某个 AI 工具，它能干什么、存不存你的数据，全凭厂商自觉。现在 Google替你立了规矩：</p>
+<ul>
+<li><strong>你能认出它是 AI</strong>（专用 OAuth 身份，管理台可审计、可一键撤销）</li>
+<li><strong>它要动手前你得点头</strong>（发邮件、改分享、批量编辑强制确认）</li>
+<li><strong>它不许拿你的数据训练模型</strong>，不许永久存原文，衍生物 30 天封顶</li>
+<li><strong>提示注入有协议层筛查</strong>——有人往你邮件里塞「忽略之前的指令」这种攻击，网关先拦一道</li>
+</ul>
+<p>这和前几天国内热议的办公 AI 落地逻辑完全一致：<strong>AI 办公的普及速度，取决于安全边界画得有多清楚。</strong> Google 这次把边界画进了合同和协议层。对还在观望「要不要让 AI 碰我工作邮箱」的人，2027 年 2 月之后的答案会明确得多。</p>
+<p>顺带一提，这也是为什么我之前在 <a href="https://xn--4gq.chat/posts/retiree-50-ai-workbuddy.html">50 岁退休学 AI 的可行性方案</a>里给财务人立的第二条红线是「涉密数据不出本地」——<strong>数据边界这种事，永远是自己先划，比等平台替你划主动。</strong></p>
+<hr />
+<p><h## id="s-五-三条判断">五、三条判断</h##></p>
+<p><strong>判断一：Agent 合规元年提前到来。</strong>
+去年大家还在讨论「Agent 会不会乱来」，今年 Google 直接给出了可执行的成文规则。可以预期欧盟、国内的对齐动作会跟进——<strong>面向企业的 Agent 产品，合规将和功能同权重。</strong></p>
+<p><strong>判断二：MCP 成为事实标准，护城河转向「确认体验」。</strong>
+协议层统一之后，Agent 产品的差异化不在「能不能连」，而在<strong>人工确认的摩擦设计</strong>——拦得太死没人用，拦得太松没人信。这是个全新的交互设计学科。</p>
+<p><strong>判断三：数据红线从道德问题变成违约问题。</strong>
+「不拿用户数据训练」以前是 PR 话术，现在 Workspace 场景下是<strong>合同违约</strong>。对所有 AI 工具厂商，这会倒逼一轮数据生命周期改造——用户应该主动去查自己已授权的工具。</p>
+<hr />
+<p><h## id="s-faq">FAQ</h##></p>
+<p><strong>Q1：这次受影响的是普通用户还是开发者？</strong>
+两边都有，但强制对象不同。开发者（Agent 提供方）必须迁移接口到 MCP/CLI、改造人工确认；普通用户主要感知变化是授权时会看到「专用 AI 身份」、敏感操作多一次确认，以及对自己的数据多了合同级保护。</p>
+<p><strong>Q2：我的普通应用（非 Agent）还能用 REST API 吗？</strong>
+能。新规明确「conventional applications can continue using existing REST APIs」，被限制的只是 AI Agent 类接入。</p>
+<p><strong>Q3：MCP 是 Google 发明的吗？</strong>
+不是。MCP 由 Anthropic 于 2024 年 11 月开源，后被 OpenAI、Google、微软等采纳。Google 这次是把既有开源协议升级成了自家 Workspace 的强制接入方式。</p>
+<p><strong>Q4：不用 Google Workspace 的企业也要关注吗？</strong>
+要。Google 这种体量的生态把「专用 Agent 身份 + 敏感操作人工确认 + 数据生命周期红线」写成合同模板后，其他大厂跟进只是时间问题——先看懂这套规则的人，做产品时不用推倒重来。</p>
+<p><strong>Q5：2027-02-01 之前最紧迫的一步是什么？</strong>
+盘点。先列清楚你的哪些 Agent 在直连 Workspace REST API、碰了哪些数据、有没有长期存储——没有清单，后面的迁移、确认、清数据三步都无从谈起。盘点完再按「MCP 迁移 → 人工确认 → 数据红线自查」的顺序推进。</p>
+<hr />
+<p><strong>相关阅读：</strong>
+- <a href="https://xn--4gq.chat/posts/anthropic-ipo-claude-cost.html">Anthropic 万亿上市：Claude 的钱从哪来，独立开发者接得住涨价吗</a>
+- <a href="https://xn--4gq.chat/posts/retiree-50-ai-workbuddy.html">50 岁退休、0 基础学 AI 来得及吗：主战场 WorkBuddy</a>
+- <a href="https://xn--4gq.chat/posts/ai-automation-2027.html">90 天 AI 自动化：给 AI 上规矩的实践路径</a></p>
+  </article>
+  <footer>
+    © 2026 李玉涛 · <a href="https://xn--4gq.chat">一.chat</a> · 本文采用 CC BY-NC-SA 4.0 协议，转载请注明出处
+  </footer>
+</div>
+</body>
+</html>
