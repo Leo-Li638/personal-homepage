@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPT-6.3 隔 24 天又发，Gemini 开始替你打电话：AI 从「会说」到「会做」的一周 · 李玉涛的个人主页</title>
+<meta name="description" content="12-12 GPT-6.3 Astra 原生音视频理解，12-15 Gemini agent 接管 Gmail 和日历替你订位——这正是 11 月那场 MCP 禁令的下半场">
+<link rel="canonical" href="https://xn--4gq.chat/posts/gpt63-gemini-agent-week.html">
+<meta property="og:title" content="GPT-6.3 隔 24 天又发，Gemini 开始替你打电话：AI 从「会说」到「会做」的一周">
+<meta property="og:description" content="12-12 GPT-6.3 Astra 原生音视频理解，12-15 Gemini agent 接管 Gmail 和日历替你订位——这正是 11 月那场 MCP 禁令的下半场">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://xn--4gq.chat/posts/gpt63-gemini-agent-week.html">
+<meta name="author" content="李玉涛（Leo）">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting",
+"headline":"GPT-6.3 隔 24 天又发，Gemini 开始替你打电话：AI 从「会说」到「会做」的一周","description":"12-12 GPT-6.3 Astra 原生音视频理解，12-15 Gemini agent 接管 Gmail 和日历替你订位——这正是 11 月那场 MCP 禁令的下半场",
+"author":{"@type":"Person","name":"李玉涛（Leo）","url":"https://xn--4gq.chat"},
+"datePublished":"2026-12-16","dateModified":"2026-12-16",
+"mainEntityOfPage":{"@type":"WebPage","@id":"https://xn--4gq.chat/posts/gpt63-gemini-agent-week.html"},
+"publisher":{"@type":"Person","name":"李玉涛（Leo）","url":"https://xn--4gq.chat"}}
+</script>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;
+  --brand:#2563eb;--brand2:#0ea5e9;--tag:#eef2ff;--code:#f3f4f6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:820px;margin:0 auto;padding:24px 20px 70px;}
+.back{display:inline-block;color:var(--brand);text-decoration:none;font-size:14px;margin-bottom:16px;}
+.back:hover{text-decoration:underline;}
+header.hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:18px;
+  padding:32px 28px;box-shadow:0 8px 24px rgba(37,99,235,.18);}
+header.hero h1{font-size:26px;line-height:1.45;letter-spacing:.5px;}
+header.hero .sub{margin-top:10px;opacity:.95;font-size:15px;}
+header.hero .meta{margin-top:16px;font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 14px;}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;
+  margin-top:22px;box-shadow:0 2px 8px rgba(0,0,0,.03);}
+  .paper h1{font-size:22px;margin:38px 0 14px;padding:14px 0 0;border-top:3px solid var(--brand);
+  color:#111827;letter-spacing:.3px;}
+  .paper h1:first-of-type{border-top:0;margin-top:0;padding-top:0;font-size:24px;}
+  .paper h2{font-size:19px;margin:30px 0 10px;padding-left:11px;border-left:4px solid var(--brand);}
+.paper h3{font-size:16px;margin:22px 0 8px;color:#374151;}
+.paper p{margin:12px 0;font-size:15.5px;}
+.paper ul,.paper ol{margin:12px 0 12px 26px;font-size:15.5px;}
+.paper li{margin:6px 0;}
+.paper blockquote{margin:16px 0;padding:14px 18px;background:#f8fafc;border-left:4px solid var(--brand2);
+  border-radius:0 10px 10px 0;color:#475569;font-size:15px;}
+.paper blockquote p{margin:6px 0;}
+.paper a{color:var(--brand);text-decoration:none;border-bottom:1px solid #bfdbfe;}
+.paper a:hover{border-bottom-color:var(--brand);}
+.paper code{background:var(--code);padding:2px 6px;border-radius:5px;font-size:13.5px;
+  font-family:"SFMono-Regular",Consolas,monospace;color:#b91c1c;}
+.paper pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:11px;overflow-x:auto;
+  margin:16px 0;font-size:13.5px;line-height:1.7;}
+.paper pre code{background:none;color:inherit;padding:0;font-size:13.5px;}
+.paper table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;}
+.paper th,.paper td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;}
+.paper th{background:#f8fafc;font-weight:600;}
+.paper hr{border:0;border-top:1px solid var(--line);margin:30px 0;}
+.paper img{max-width:100%;border-radius:10px;}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:20px;}
+.toc summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--brand);}
+.toc ol{margin:12px 0 0 22px;font-size:14.5px;}
+.toc li{margin:5px 0;}
+.toc a{color:#374151;text-decoration:none;}
+.toc a:hover{color:var(--brand);}
+footer{margin-top:34px;text-align:center;color:var(--sub);font-size:13px;line-height:2;}
+footer a{color:var(--brand);text-decoration:none;}
+@media(max-width:640px){.paper{padding:22px 18px;}.paper h1{font-size:20px;}.paper h2{font-size:17px;}
+  header.hero h1{font-size:21px;}.paper table{font-size:13.5px;}.paper th,.paper td{padding:7px 9px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; 返回主页</a>
+  <header class="hero">
+    <h1>GPT-6.3 隔 24 天又发，Gemini 开始替你打电话：AI 从「会说」到「会做」的一周</h1>
+    <div class="sub">12-12 GPT-6.3 Astra 原生音视频理解，12-15 Gemini agent 接管 Gmail 和日历替你订位——这正是 11 月那场 MCP 禁令的下半场</div>
+    <div class="meta">
+      <span>作者：李玉涛（Leo）</span>
+      <span>发布：2026-12-16</span>
+      <span>一.chat</span>
+    </div>
+  </header>
+  <details class="toc" open><summary>目录</summary><ol><li style="margin-left:0px"><a href="#s-一-gpt-6-3-astra-24-天一代-模型开始-睁眼看世界">一、GPT-6.3 Astra：24 天一代，模型开始「睁眼看世界」</a></li><li style="margin-left:0px"><a href="#s-二-gemini-agent-google-把-替你打电话-做成了功能">二、Gemini agent：Google 把「替你打电话」做成了功能</a></li><li style="margin-left:0px"><a href="#s-三-同一周的另外三条线">三、同一周的另外三条线</a></li><li style="margin-left:0px"><a href="#s-四-普通人现在该做的三件事">四、普通人现在该做的三件事</a></li><li style="margin-left:0px"><a href="#s-五-三条判断">五、三条判断</a></li><li style="margin-left:0px"><a href="#s-faq">FAQ</a></li></ol></details>
+  <article class="paper">
+<p>12 月 12 日，OpenAI 发布 GPT-6.3 Astra——距上一代 GPT-6.2 发布<strong>只有 24 天</strong>；三天后的 12 月 15 日，Google 给 Gemini 换上了新 agent：<strong>它能替你打电话给餐厅问空位、接管你的 Gmail 和日历、生成个性化晨报，还能在后台继续干活。</strong></p>
+<p>一周之内，两大旗舰模型同时越过了同一条线：从「会回答」到「会代办」。而且 Google 这一步，我在 11 月 26 日那篇《Google 下死命令》里就预告过下半场——<strong>先把规矩立好（2027-02-01 起 Workspace 的 agent 只准走 MCP），再放自家 agent 正式上岗。</strong> 这篇文章把这一周拆给你看，以及普通人现在该做什么。</p>
+<p><h## id="s-一-gpt-6-3-astra-24-天一代-模型开始-睁眼看世界">一、GPT-6.3 Astra：24 天一代，模型开始「睁眼看世界」</h##></p>
+<p>东方财富 12 月 16 日的计算机行业点评把要点讲得很清楚：</p>
+<ul>
+<li><strong>发布节奏</strong>：北京时间 2026-12-12 发布 GPT-6.3 Astra，距 GPT-6.2 仅 24 天——模型迭代已经按「周」计；</li>
+<li><strong>核心升级</strong>：<strong>首次为 Astra 系列加入原生音视频理解</strong>——声音直接编码为 Token，画面里的动作能被识别，不再是「文字为主、看图为辅」；</li>
+<li><strong>能力面</strong>：编程、视觉设计、专业任务同步升级，并带来 persistent mode（长程持续任务）。</li>
+</ul>
+<p>对使用者来说，最实际的变化是：<strong>你开会的录音、录屏的操作过程、产品演示视频，可以直接丢给模型</strong>，它听得到语气、看得懂画面里发生了什么。「多模态」这个词喊了三年，这一代才算落到日常输入上。</p>
+<p><h## id="s-二-gemini-agent-google-把-替你打电话-做成了功能">二、Gemini agent：Google 把「替你打电话」做成了功能</h##></p>
+<p>12 月 15 日的 Gemini agent 改版（美、加、澳、韩 18 岁以上个人账号免费开放，Web / Android / iOS / 桌面全覆盖）：</p>
+<ul>
+<li><strong>替你打电话</strong>：agent 可以直接致电商家，查询营业时间、确认空位、收集信息；</li>
+<li><strong>接管 Gmail 和日历</strong>：连接账号后，自动生成个性化晨报、标出紧急事项；</li>
+<li><strong>后台持续工作</strong>：任务不占用你的前台时间，它在后台推进；</li>
+<li><strong>安全阀</strong>：发送消息、购买等重要动作<strong>必须经你批准</strong>。</li>
+</ul>
+<p>看出来了吗——<strong>这正是 11 月那场 MCP 争议的下半场。</strong> 当时 Google 通过 Workspace AI Tools Addendum 放话：2027-02-01 起，agent 碰 Gmail 和 Drive 只准走 MCP 这一条道。外界还在讨论「Google 是不是要收紧生态」，这个月它给出了答案：<strong>规矩立完，自家 agent 按规矩上岗。</strong> 标准化不是限制自己，是给「替你打电话、替你翻邮箱」这种高权限动作铺一条可审计的轨道。</p>
+<p>对独立开发者，信号同样明确：<strong>你给用户做的 agent，也得在 2027-02-01 前迁到 MCP</strong>——迁移清单我写在 <a href="https://xn--4gq.chat/posts/google-workspace-mcp-mandate.html">那篇文章</a> 里，这里不重复。</p>
+<p><h## id="s-三-同一周的另外三条线">三、同一周的另外三条线</h##></p>
+<p><strong>资本线：Perplexity 350 亿美元估值。</strong> 12 月 15 日，Perplexity CEO Aravind Srinivas 在领英宣布以 350 亿美元估值完成融资，获英伟达「大额支持」（规模未披露）；同时披露企业业务已占营收 48%，覆盖 52 家财富 100 强企业——<strong>AI 搜索的商业模式开始被大企业采购验证。</strong></p>
+<p><strong>国产线：豆包 Seed 2.2 Preview。</strong> 12 月 14 日上线：新增音频输入、增强多模态理解、专业工作 Agent、游戏开发 Code to Video 和 3D 建模能力——国产模型在「会做事」这条线上没有掉队。</p>
+<p><strong>安全线：Anthropic 主动推迟训练。</strong> Anthropic 12 月的 AI R&amp;D Risk Update 宣布：把下一个大型预训练 run 从 2026 年 11 月<strong>推迟到 2027 年 1 月（至少 6 周）</strong>，主要为了加固模型权重安全与对齐进度，且如果 1 月前进展不够还会继续延——<strong>在全行业抢节奏的一周里，有人主动踩了刹车。</strong></p>
+<p><h## id="s-四-普通人现在该做的三件事">四、普通人现在该做的三件事</h##></p>
+<ol>
+<li><strong>把「录屏/录音」当成新的输入习惯</strong>：GPT-6.3 原生听懂音视频后，你过去懒得整理的操作过程、会议录音，现在直接丢给模型就是最好的上下文；</li>
+<li><strong>检查你的 agent 权限清单</strong>：Gemini 已经能碰 Gmail 和日历——去账号设置里看看到底授权了什么，重要动作的批准开关是否开着（同理适用于你在国内用的任何 agent）；</li>
+<li><strong>2027-02-01 倒计时</strong>：如果你的业务依赖 Workspace 数据，MCP 迁移现在就该排期，别等截止日前一周。</li>
+</ol>
+<p><h## id="s-五-三条判断">五、三条判断</h##></p>
+<ol>
+<li><strong>「24 天一代」会成为新常态</strong>——模型发布会越来越密，追新闻的性价比下降，追「哪个能力落到了我的工作流」才划算；</li>
+<li><strong>权限即战场</strong>：接下来一年的 AI 产品叙事，不再是 benchmark 排名，而是「它能替你动多少东西、动得安不安全」；</li>
+<li><strong>MCP 会赢</strong>：当 Google、OpenAI 都把 agent 的手伸向真实数据，可审计的标准通道是唯一解——11 月写下的判断，这个月继续加仓。</li>
+</ol>
+<p><h## id="s-faq">FAQ</h##></p>
+<p><strong>问：GPT-6.3 和 6.2 普通人感知差异大吗？</strong>
+感知最强的是输入方式变化：音视频直接进模型。写代码、做设计的升级对重度用户明显，轻度聊天用户差别不大。</p>
+<p><strong>问：Gemini 替我打电话，对方知道是 AI 吗？</strong>
+Google 的设计里重要动作需人工批准，通话场景的披露规则因地区而异——用之前把「通话记录」和「批准开关」看清楚，涉及付款的一律手动确认。</p>
+<p><strong>问：Perplexity 350 亿美元估值说明什么？</strong>
+说明「AI 搜索 + 企业采购」跑通了收入验证（企业业务占营收 48%），资本仍在向有真实付费的 AI 公司集中。</p>
+<p><strong>问：Anthropic 推迟训练，是不是出事了？</strong>
+不是事故，是主动风控：为模型权重安全和对齐研究多留 6 周。行业狂奔时愿意减速，本身是给安全加分的信号。</p>
+<p><strong>问：这波更新里最值得立刻试的是什么？</strong>
+Gemini agent 的晨报（连接日历 Gmail 后零成本体验）和 GPT-6.3 的音视频输入——一个改信息获取方式，一个改输入方式，都是工作流级别的变化。</p>
+<p>相关阅读：<a href="https://xn--4gq.chat/posts/google-workspace-mcp-mandate.html">Google 下死命令：2027 年 2 月 1 日起 AI Agent 碰 Gmail 和 Drive 只准走 MCP</a> · <a href="https://xn--4gq.chat/posts/sweepline-as-delta-force.html">把扫楼当三角洲玩：给一线销售的「搜打撤」打法</a> · <a href="https://xn--4gq.chat/posts/anthropic-ipo-claude-cost.html">Anthropic 万亿上市：Claude 的钱从哪来</a></p>
+  </article>
+  <footer>
+    © 2026 李玉涛 · <a href="https://xn--4gq.chat">一.chat</a> · 本文采用 CC BY-NC-SA 4.0 协议，转载请注明出处
+  </footer>
+</div>
+</body>
+</html>
