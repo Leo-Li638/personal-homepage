@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我是怎么配置 DSH 和 DSH Go 的：一台电脑加一部手机的完整实录 · 李玉涛的个人主页</title>
+<meta name="description" content="从空白环境到电脑跑任务、手机发指令，我的配置顺序、验证方法和踩过的坑">
+<link rel="canonical" href="https://xn--4gq.chat/posts/my-dsh-dshgo-setup.html">
+<meta property="og:title" content="我是怎么配置 DSH 和 DSH Go 的：一台电脑加一部手机的完整实录">
+<meta property="og:description" content="从空白环境到电脑跑任务、手机发指令，我的配置顺序、验证方法和踩过的坑">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://xn--4gq.chat/posts/my-dsh-dshgo-setup.html">
+<meta name="author" content="李玉涛（Leo）">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting",
+"headline":"我是怎么配置 DSH 和 DSH Go 的：一台电脑加一部手机的完整实录","description":"从空白环境到电脑跑任务、手机发指令，我的配置顺序、验证方法和踩过的坑",
+"author":{"@type":"Person","name":"李玉涛（Leo）","url":"https://xn--4gq.chat"},
+"datePublished":"2026-12-22","dateModified":"2026-12-22",
+"mainEntityOfPage":{"@type":"WebPage","@id":"https://xn--4gq.chat/posts/my-dsh-dshgo-setup.html"},
+"publisher":{"@type":"Person","name":"李玉涛（Leo）","url":"https://xn--4gq.chat"}}
+</script>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;
+  --brand:#2563eb;--brand2:#0ea5e9;--tag:#eef2ff;--code:#f3f4f6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:820px;margin:0 auto;padding:24px 20px 70px;}
+.back{display:inline-block;color:var(--brand);text-decoration:none;font-size:14px;margin-bottom:16px;}
+.back:hover{text-decoration:underline;}
+header.hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:18px;
+  padding:32px 28px;box-shadow:0 8px 24px rgba(37,99,235,.18);}
+header.hero h1{font-size:26px;line-height:1.45;letter-spacing:.5px;}
+header.hero .sub{margin-top:10px;opacity:.95;font-size:15px;}
+header.hero .meta{margin-top:16px;font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 14px;}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;
+  margin-top:22px;box-shadow:0 2px 8px rgba(0,0,0,.03);}
+  .paper h1{font-size:22px;margin:38px 0 14px;padding:14px 0 0;border-top:3px solid var(--brand);
+  color:#111827;letter-spacing:.3px;}
+  .paper h1:first-of-type{border-top:0;margin-top:0;padding-top:0;font-size:24px;}
+  .paper h2{font-size:19px;margin:30px 0 10px;padding-left:11px;border-left:4px solid var(--brand);}
+.paper h3{font-size:16px;margin:22px 0 8px;color:#374151;}
+.paper p{margin:12px 0;font-size:15.5px;}
+.paper ul,.paper ol{margin:12px 0 12px 26px;font-size:15.5px;}
+.paper li{margin:6px 0;}
+.paper blockquote{margin:16px 0;padding:14px 18px;background:#f8fafc;border-left:4px solid var(--brand2);
+  border-radius:0 10px 10px 0;color:#475569;font-size:15px;}
+.paper blockquote p{margin:6px 0;}
+.paper a{color:var(--brand);text-decoration:none;border-bottom:1px solid #bfdbfe;}
+.paper a:hover{border-bottom-color:var(--brand);}
+.paper code{background:var(--code);padding:2px 6px;border-radius:5px;font-size:13.5px;
+  font-family:"SFMono-Regular",Consolas,monospace;color:#b91c1c;}
+.paper pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:11px;overflow-x:auto;
+  margin:16px 0;font-size:13.5px;line-height:1.7;}
+.paper pre code{background:none;color:inherit;padding:0;font-size:13.5px;}
+.paper table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;}
+.paper th,.paper td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;}
+.paper th{background:#f8fafc;font-weight:600;}
+.paper hr{border:0;border-top:1px solid var(--line);margin:30px 0;}
+.paper img{max-width:100%;border-radius:10px;}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:20px;}
+.toc summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--brand);}
+.toc ol{margin:12px 0 0 22px;font-size:14.5px;}
+.toc li{margin:5px 0;}
+.toc a{color:#374151;text-decoration:none;}
+.toc a:hover{color:var(--brand);}
+footer{margin-top:34px;text-align:center;color:var(--sub);font-size:13px;line-height:2;}
+footer a{color:var(--brand);text-decoration:none;}
+@media(max-width:640px){.paper{padding:22px 18px;}.paper h1{font-size:20px;}.paper h2{font-size:17px;}
+  header.hero h1{font-size:21px;}.paper table{font-size:13.5px;}.paper th,.paper td{padding:7px 9px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; 返回主页</a>
+  <header class="hero">
+    <h1>我是怎么配置 DSH 和 DSH Go 的：一台电脑加一部手机的完整实录</h1>
+    <div class="sub">从空白环境到电脑跑任务、手机发指令，我的配置顺序、验证方法和踩过的坑</div>
+    <div class="meta">
+      <span>作者：李玉涛（Leo）</span>
+      <span>发布：2026-12-22</span>
+      <span>一.chat</span>
+    </div>
+  </header>
+  <details class="toc" open><summary>目录</summary><ol><li style="margin-left:0px"><a href="#s-一-我的配置目标-先定验收-再动手">一、我的配置目标：先定验收，再动手</a></li><li style="margin-left:0px"><a href="#s-二-电脑端-dsh-我的配置顺序">二、电脑端 DSH：我的配置顺序</a></li><li style="margin-left:16px"><a href="#s-第-1-步-备环境-windows-用户的必经之路">第 1 步：备环境（Windows 用户的必经之路）</a></li><li style="margin-left:16px"><a href="#s-第-2-步-装引擎">第 2 步：装引擎</a></li><li style="margin-left:16px"><a href="#s-第-3-步-配模型接入">第 3 步：配模型接入</a></li><li style="margin-left:16px"><a href="#s-第-4-步-最小任务验收">第 4 步：最小任务验收</a></li><li style="margin-left:0px"><a href="#s-三-手机端-dsh-go-十分钟配完">三、手机端 DSH Go：十分钟配完</a></li><li style="margin-left:0px"><a href="#s-四-两端联动-我的日常工作流">四、两端联动：我的日常工作流</a></li><li style="margin-left:0px"><a href="#s-五-如果不想自己折腾">五、如果不想自己折腾</a></li><li style="margin-left:0px"><a href="#s-faq">FAQ</a></li></ol></details>
+  <article class="paper">
+<p>经常有人看完我的文章后问：<strong>「你自己到底是怎么把 DSH 和 DSH Go 配起来的？」</strong>这篇就把我的真实配置过程完整摊开：先讲电脑端 DSH，再讲手机端 DSH Go，最后讲两端怎么连起来干活。全程没有需要「自行百度」的空白步骤。</p>
+<p><h## id="s-一-我的配置目标-先定验收-再动手">一、我的配置目标：先定验收，再动手</h##></p>
+<p>配置之前我先写死了三条验收标准，达不到就不算配好：</p>
+<ol>
+<li><strong>电脑端 DSH</strong>：发一句话任务，agent 能自动拆步骤、调工具、交回一份 Markdown 结果；</li>
+<li><strong>手机端 DSH Go</strong>：手机上能创建任务、能看到电脑端执行进度；</li>
+<li><strong>两端联动</strong>：通勤路上用手机发任务，回到电脑前结果已经在了。</li>
+</ol>
+<p>先定验收再动手的好处是：<strong>每一步做完都知道自己到哪了</strong>，不会装到一半怀疑人生。</p>
+<p><h## id="s-二-电脑端-dsh-我的配置顺序">二、电脑端 DSH：我的配置顺序</h##></p>
+<p><h### id="s-第-1-步-备环境-windows-用户的必经之路">第 1 步：备环境（Windows 用户的必经之路）</h###></p>
+<p>我的电脑是 Windows，DSH 引擎依赖 Linux 环境和 Node.js，所以顺序是：</p>
+<ul>
+<li>先装 <strong>WSL2</strong>（Windows 自带的功能，启用后装一个 Ubuntu 发行版）；</li>
+<li>在 Ubuntu 里装 <strong>Node.js</strong>（用 nvm 或 apt 都行，版本跟官方 README 要求走）；</li>
+<li>验证：终端里 <code>node -v</code> 和 <code>wsl -l -v</code> 都有正确输出，再进下一步。</li>
+</ul>
+<p><strong>我的坑</strong>：第一次装 WSL2 时没注意虚拟化没开，装完起不来。进 BIOS 打开虚拟化（Intel VT-x / AMD-V）才解决。这一步卡住的人最多，先查这个。</p>
+<p><h### id="s-第-2-步-装引擎">第 2 步：装引擎</h###></p>
+<p>从 DSH 官方仓库拉取安装。国内直连 GitHub 经常超时，我的做法是走 <strong>ghproxy 类镜像前缀</strong>再 <code>git clone</code>，或者直接下载 Release 压缩包。装完跑官方的安装脚本，看到成功提示才算完。</p>
+<p><h### id="s-第-3-步-配模型接入">第 3 步：配模型接入</h###></p>
+<p>把 DeepSeek API Key（或兼容端点）填进配置文件——<strong>注意是配置文件，不是聊天框</strong>。新手最常犯的错就是 Key 填错位置、或者 Key 没开通余额。填完先充最低额度，别一上来砸钱。</p>
+<p><h### id="s-第-4-步-最小任务验收">第 4 步：最小任务验收</h###></p>
+<p>发一个一句话小任务，比如「列出三步安装 Node 的方法，输出成 Markdown」。观察它是否：接收任务 → 拆步骤 → 调工具 → 交回结果。<strong>四步全通，电脑端才算配好。</strong></p>
+<p><h## id="s-三-手机端-dsh-go-十分钟配完">三、手机端 DSH Go：十分钟配完</h##></p>
+<p>DSH Go 是手机客户端，免 Root，配置比电脑端简单得多：</p>
+<ol>
+<li><strong>装 APK</strong>：从官方渠道下载 APK 装到手机（我的手机是安卓，iOS 按官方指引走）；</li>
+<li><strong>填连接信息</strong>：DSH Go 可以本机跑轻量任务，也可以<strong>连电脑/服务器上的 DSH 引擎</strong>——我选的是后者，填电脑的地址和端口（同一局域网直接内网 IP；人在外面走内网穿透或中转）；</li>
+<li><strong>连通测试</strong>：手机上发一个一句话任务，电脑端引擎日志里能看到这条任务被接收，就算通了；</li>
+<li><strong>操作教学</strong>：把「新建任务 → 查看进度 → 收结果」三个动作各点一遍，肌肉记忆比看文档快。</li>
+</ol>
+<p><strong>我的坑</strong>：第一次连不上，是电脑防火墙把端口拦了。放行端口（或临时关防火墙测试）后立刻通——这属于「一分钟的坑，查一小时」的典型。</p>
+<p><h## id="s-四-两端联动-我的日常工作流">四、两端联动：我的日常工作流</h##></p>
+<p>配好之后，我的实际用法是：</p>
+<ul>
+<li><strong>电脑端跑批量</strong>：结构固定、量大的活（批量文档、数据整理）全在电脑端跑，稳定且不耗手机；</li>
+<li><strong>手机端做指挥</strong>：通勤路上用 DSH Go 发任务、盯进度、收结果，碎片时间变成产出时间；</li>
+<li><strong>结果统一归档</strong>：所有产出按「项目_日期」命名存固定目录，两端看到的是同一份文件。</li>
+</ul>
+<p>一句话总结分工：<strong>电脑是发动机，手机是方向盘。</strong></p>
+<p><h## id="s-五-如果不想自己折腾">五、如果不想自己折腾</h##></p>
+<p>这套配置里，最容易卡住的是前三步：WSL2 虚拟化、引擎安装、端口连通——每个都是「查一小时、修一分钟」的坑。我的公开报价（<a href="https://xn--4gq.chat/tech.html">技术主页</a>可核验）：</p>
+<ul>
+<li><strong>DSH 配置（电脑端）</strong>：¥29 起，40–90 分钟，含环境、引擎、首个任务跑通与启动步骤文档；</li>
+<li><strong>DSH Go 手机端</strong>：¥10，20–40 分钟，装 APK + 连通测试 + 操作教学。</li>
+</ul>
+<p>先报价后开工，7 天同类问题免费复修。想自己动手的，看我另一篇专门写给 0 基础的教程。</p>
+<p><h## id="s-faq">FAQ</h##></p>
+<p><strong>问：配置 DSH 需要编程基础吗？</strong>
+不需要会写代码，但要会照步骤敲命令、看报错。真正需要判断力的只有「报错怎么搜」——这正是教程篇手把手解决的。</p>
+<p><strong>问：DSH Go 必须连电脑才能用吗？</strong>
+不是。DSH Go 可以本机跑轻量任务；连电脑端 DSH 是为了把批量大活放到电脑上跑，手机只做指挥。</p>
+<p><strong>问：内网穿透安全吗？</strong>
+暴露端口前先设访问凭证，别裸奔公网。我的配置默认只在局域网用，外网场景单独加固。</p>
+<p><strong>问：配置一次能用多久？</strong>
+环境不乱动就一直能用。7 天内同类问题免费复修；系统大版本更新后环境可能要跟着调，属于新需求另报价。</p>
+<p><strong>问：先配电脑还是先配手机？</strong>
+先电脑。电脑端跑不通，手机连什么都没意义——顺序反了只会两头都卡。</p>
+<p>相关阅读：<a href="https://xn--4gq.chat/posts/dsh-internship-manual-sop.html">用 DeepSeek Harness 写实习手册：从下载配置到标价、SOP 与自动化流程</a> · <a href="https://xn--4gq.chat/posts/dsh-github-zero-basis.html">0 基础配置教程（本站）</a> · <a href="https://xn--4gq.chat/tech.html">DSH Go 与 DSH 配置服务（技术主页）</a></p>
+  </article>
+  <footer>
+    © 2026 李玉涛 · <a href="https://xn--4gq.chat">一.chat</a> · 本文采用 CC BY-NC-SA 4.0 协议，转载请注明出处
+  </footer>
+</div>
+</body>
+</html>
