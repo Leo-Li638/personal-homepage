@@ -70,7 +70,7 @@
   .npc-bubble b{color:var(--sky);}
   .npc-meta{position:relative;z-index:3;margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
   .npc-btn{font-family:inherit;font-size:12.5px;padding:7px 13px;border-radius:999px;cursor:pointer;
-    border:1px solid rgba(47,115,164,.32);background:var(--glass);color:var(--sky);backdrop-filter:blur(8px);transition:.18s;}
+    border:1px solid rgba(47,115,164,.32);background:var(--glass);color:var(--sky);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:.18s;}
   .npc-btn:hover{background:var(--sky);color:#fff;border-color:var(--sky);transform:translateY(-1px);}
   .npc-name{position:relative;z-index:3;margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
     text-transform:uppercase;color:var(--sub);}
