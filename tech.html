@@ -825,7 +825,7 @@
   .leaflet-control-zoom a{background:var(--card) !important;color:var(--ink) !important;border-color:var(--line) !important;}
   .leaflet-control-attribution{background:rgba(255,255,255,.82) !important;color:#5b6b7b !important;font-size:10.5px !important;}
 </style>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script defer src="/assets/vendor/gsap.min.js"></script>
 <script defer src="preloader.js"></script>
 <script type="application/ld+json">
 {
@@ -3224,7 +3224,7 @@ function renderContent(t){
     npcEl.addEventListener('dblclick',function(){
       openDanceShow(true); });
     npcEl.addEventListener('contextmenu',function(e){ e.preventDefault(); });
-    addEventListener('resize',function(){ W=innerWidth; H=innerHeight; });
+    addEventListener('resize',function(){ W=innerWidth; H=innerHeight; measureNpc(); });
     // 舞台待机转身：NPC 随鼠标位置 3D rotateY（仅未领养态；领养后由物理引擎接管）
     addEventListener('mousemove',function(e){ if(engine||!stageEl)return;
       const r=stageEl.getBoundingClientRect(); if(!r.width)return;
@@ -3291,12 +3291,12 @@ function renderContent(t){
         document.body.classList.remove('npc-peek-open');
         engine=!nowCompact;
         if(nowCompact){
-          npcEl.style.width=Math.min(npcEl.offsetWidth||132,132)+'px';
+          npcEl.style.width=Math.min(npcEl.offsetWidth||132,132)+'px'; measureNpc();
           x=innerWidth-52-4; y=Math.max(70,Math.round((innerHeight-62)/2));
           npcEl.style.transform='translate3d('+x+'px,'+y+'px,0)';
           talkEl.classList.remove('show');
         }else{
-          npcEl.style.width=Math.min(npcEl.offsetWidth||170,170)+'px';
+          npcEl.style.width=Math.min(npcEl.offsetWidth||170,170)+'px'; measureNpc();
           x=innerWidth-170-22; y=innerHeight-npcEl.offsetHeight-4;
           npcEl.style.transform='translate3d('+x+'px,'+y+'px,0)';
         }
@@ -3360,12 +3360,16 @@ function renderContent(t){
         btn.addEventListener('lostpointercapture',release);
       });
     }
+    /* 尺寸缓存：避免 rAF 每帧强制同步布局（layout thrashing），250ms 节流 + 事件即时重测 */
+    let npcW=132,npcH=224,lastMeasure=-1e9;
+    function measureNpc(){ npcW=npcEl.offsetWidth||132; npcH=npcEl.offsetHeight||224; }
     (function frame(t){
       requestAnimationFrame(frame);
       if(lowPowerNpc&&t-lastNpcFrame<32)return;
       lastNpcFrame=t;
       const dt=Math.min(.032,(t-lastT)/1000)||.016; lastT=t;
-      const w=npcEl.offsetWidth, h=npcEl.offsetHeight, groundY=H-h-4;
+      if(t-lastMeasure>250){ measureNpc(); lastMeasure=t; }
+      const w=npcW, h=npcH, groundY=H-h-4;
       if(engine){
         driveHeld=false; driftHeld=false;
         if(state==='air'){ vy+=2500*dt; x+=vx*dt; y+=vy*dt;
