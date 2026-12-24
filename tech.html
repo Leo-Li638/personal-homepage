@@ -348,7 +348,7 @@
 /* ===== 前置页 splash（苹果发布会风：近黑留白、字重对比、克制动效） ===== */
   #splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
     overflow:hidden;background:#04060b;transform-origin:50% 46%;
-    transition:opacity .5s ease-out,visibility .5s ease-out,transform .5s ease-out;}
+    transition:opacity .14s ease-out,visibility .14s ease-out,transform .14s ease-out;}
   #splash.hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
   #splash.leaving{opacity:0;transform:scale(1.008);} /* 只用 transform/opacity，避免移动端 filter 掉帧 */
   .splash-bg{position:absolute;inset:0;background:#04060b url(assets/mondstadt-hero.jpg) center/cover no-repeat;
@@ -517,7 +517,7 @@
   /* stabondar 式离场分栏 */
   .splash-transition{display:none;}
   #splash.leaving .splash-inner{opacity:0;transform:scale(.98) translateY(8px);
-    transition:opacity .34s ease-out,transform .4s cubic-bezier(.16,1,.3,1);}
+    transition:opacity .12s ease-out,transform .14s cubic-bezier(.16,1,.3,1);}
   .npc-mirror{height:66px;overflow:hidden;opacity:.3;margin-top:-2px;pointer-events:none;
     -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 82%);
     mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 82%);}
@@ -1340,14 +1340,14 @@ function ssDel(k){ try{ window.sessionStorage.removeItem(k); }catch(e){} }
   <div class="splash-inner">
     <div class="splash-npc" id="sp-npc">
       <div class="npc-stage" id="sp-npc-stage">
-        <div class="npc-backlight" aria-hidden="true"><img src="assets/npc_maid-optimized.webp" alt="大肥鱼 · 鲸鱼娘看板娘（装饰插画）" width="360" height="611" loading="lazy" decoding="async"></div>
-        <img id="sp-npc-img" src="assets/npc_maid-optimized.webp" alt="大肥鱼 · 鲸鱼娘（原创同人形象，可拍可拖动）" width="360" height="611" loading="lazy" decoding="async" draggable="false" onerror="this.onerror=null;this.src='assets/npc_maid.png';">
+        <div class="npc-backlight" aria-hidden="true"><img src="assets/npc_maid-optimized.webp" alt="大肥鱼 · 鲸鱼娘看板娘（装饰插画）" width="360" height="611" loading="eager" fetchpriority="high" decoding="async"></div>
+        <img id="sp-npc-img" src="assets/npc_maid-optimized.webp" alt="大肥鱼 · 鲸鱼娘（原创同人形象，可拍可拖动）" width="360" height="611" loading="eager" fetchpriority="high" decoding="async" draggable="false" onerror="this.onerror=null;this.src='assets/npc_maid.png';">
         <canvas id="sp-npc-gl" aria-hidden="true"></canvas>
         <div class="npc-orb" aria-hidden="true"></div>
         <div class="npc-orb o2" aria-hidden="true"></div>
       </div>
       <div class="npc-podium" aria-hidden="true"><i></i></div>
-      <div class="npc-mirror" id="sp-npc-mirror" aria-hidden="true"><img src="assets/npc_maid-optimized.webp" alt="大肥鱼 · 鲸鱼娘看板娘（装饰插画）" width="360" height="611" loading="lazy" decoding="async"></div>
+      <div class="npc-mirror" id="sp-npc-mirror" aria-hidden="true"><img src="assets/npc_maid-optimized.webp" alt="大肥鱼 · 鲸鱼娘看板娘（装饰插画）" width="360" height="611" loading="eager" fetchpriority="high" decoding="async"></div>
       <div class="npc-talk" id="sp-npc-talk" aria-live="polite"></div>
       <div class="splash-npc-name" id="sp-npc-name"></div>
     </div>
@@ -2888,7 +2888,7 @@ function renderContent(t){
     if(!rendered) render();
     dispatchEvent(new Event('portfolio:enter'));
     if(splashEl) splashEl.classList.add('leaving');
-    setTimeout(function(){ if(splashEl) splashEl.classList.add('hide'); },460);
+    setTimeout(function(){ if(splashEl) splashEl.classList.add('hide'); },140);
   }
   window.__dismissSplash=dismissSplash;
   const spEnter=document.getElementById('sp-enter'), spSkip=document.getElementById('sp-skip');
