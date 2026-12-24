@@ -46,6 +46,9 @@ async function main() {
   console.log('G1 产物一致 …');
   if (!skip.has('g1')) node('G1 build --check', 'build.mjs', ['--check']);
 
+  console.log('G7 JS 语法 …');
+  if (!skip.has('g7')) node('G7 js-syntax', 'check-js-syntax.mjs');
+
   console.log('G2 城市数据 …');
   if (!skip.has('g2')) node('G2 city-consistency', 'check-city-consistency.mjs');
 

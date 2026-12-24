@@ -179,7 +179,8 @@ async function run() {
         hasCampus: !!(window.SITE_DATA && window.SITE_DATA.campusCard),
         hasSoon: !!(window.SITE_DATA && window.SITE_DATA.futureCity),
         cityNote: (document.getElementById('cityNote') || {}).textContent || '',
-        h1: (document.querySelector('h1') || {}).textContent || ''
+        h1: (document.querySelector('h1') || {}).textContent || '',
+        postLinks: document.querySelectorAll('a[href*="/posts/"], a[href*="posts/"]').length
       }))()`);
       await shot(`${pg.name}-${vp.name}-full`);
       if (pg.name === 'index') {
@@ -194,6 +195,10 @@ async function run() {
       if (localFail.length) report.failures.push(`${tag}: 本地资源 ${localFail[0]}`);
       if (info.scrollWidth > info.innerWidth + 1) report.failures.push(`${tag}: 横向溢出 ${info.scrollWidth}>${info.innerWidth}`);
       if (thirdFail.length) report.warnings.push(`${tag}: 第三方失败 ${thirdFail.length} 个（已忽略）`);
+      // 2026-12-23 事故防线：数据脚本崩溃时双主页文章区会整体空白，此处直接卡住
+      if (pg.name === 'tech' || pg.name === 'leisure') {
+        if (info.postLinks < 30) report.failures.push(`${tag}: 文章链接仅 ${info.postLinks}（应 ≥30，疑似数据脚本崩溃/文章区空白）`);
+      }
       if (pg.name === 'index') {
         // 数量按站点数据推导，加城市时不用改测试
         const expCards = info.expectCities + (info.hasSoon ? 1 : 0) + (info.hasCampus ? 1 : 0);
