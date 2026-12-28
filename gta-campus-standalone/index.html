@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!-- 单文件零构建：仅外链 Leaflet 1.9.4 与 leaflet.tilelayer.colorfilter 1.2.5，无任何外部图片/字体 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>GTA CAMPUS · 霓虹校园地图</title>
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+      onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';">
+<style>
+:root{
+  --pink:#ff2d95;
+  --cyan:#00e5ff;
+  --yellow:#ffd400;
+  --green:#39ff14;
+  --purple:#c56cff;
+  --ink:#05060f;
+  --panel:rgba(8,10,24,.82);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;height:100%;width:100%;overflow:hidden;background:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;color:#dfe6ff;}
+#map{position:absolute;inset:0;background:#070812;
+  font-family:inherit;touch-action:none;outline:0;}
+
+/* ---------- 暗黑霓虹：瓦片滤镜只走 colorfilter 插件的 canvas 管线，绝不给 .leaflet-tile 加 CSS filter ---------- */
+.leaflet-container a{color:var(--cyan);}
+
+/* 自定义 FX pane：z-index 500，夹在 tilePane(200) 与 markerPane(600) 之间，不拦截任何事件 */
+.leaflet-fx-pane{z-index:500 !important;pointer-events:none !important;}
+.gta-fx{
+  position:absolute;left:-10000px;top:-10000px;width:20000px;height:20000px;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at center, rgba(2,3,12,0) 52%, rgba(2,3,12,.68) 100%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.26) 0 1px, rgba(0,0,0,0) 1px 3px);
+}
+
+/* ---------- divIcon 霓虹 blip（纯 CSS + 内联 SVG，不依赖外部图片） ---------- */
+.gta-blip{position:relative;width:38px;height:38px;transform:translateZ(0);}
+.blip-core{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  width:34px;height:34px;margin:2px;border-radius:50%;
+  background:rgba(6,8,20,.88);border:2px solid var(--blip);
+  box-shadow:0 0 8px var(--blip),0 0 18px var(--blip),inset 0 0 8px rgba(255,255,255,.12);
+  color:var(--blip);
+}
+.blip-core svg{width:19px;height:19px;display:block;filter:drop-shadow(0 0 3px var(--blip));}
+.blip-pulse{
+  position:absolute;left:2px;top:2px;width:34px;height:34px;border-radius:50%;
+  border:2px solid var(--blip);opacity:.75;pointer-events:none;
+  animation:blipPulse 1.9s ease-out infinite;
+}
+@keyframes blipPulse{0%{transform:scale(.75);opacity:.8;}70%{transform:scale(1.9);opacity:0;}100%{opacity:0;}}
+.blip-label{
+  position:absolute;left:50%;top:38px;transform:translateX(-50%);
+  white-space:nowrap;font-size:11px;letter-spacing:1px;font-weight:700;color:#eef2ff;
+  text-shadow:0 0 4px var(--blip),0 0 9px rgba(0,0,0,.95);pointer-events:none;
+}
+.leaflet-marker-icon{will-change:transform;}
+
+/* ---------- 弹窗 ---------- */
+.leaflet-popup-content-wrapper{
+  background:var(--panel);color:#dfe6ff;border:1px solid var(--accent,var(--cyan));
+  border-radius:10px;box-shadow:0 0 16px rgba(0,229,255,.18),0 0 26px var(--accent-glow,rgba(0,229,255,.25));
+  backdrop-filter:blur(4px);
+}
+.leaflet-popup-content{margin:12px 14px;line-height:1.55;font-size:13px;min-width:170px;}
+.leaflet-popup-content h3{margin:0 0 6px;font-size:15px;letter-spacing:1px;color:var(--accent,var(--cyan));
+  text-shadow:0 0 8px var(--accent-glow,rgba(0,229,255,.6));}
+.leaflet-popup-content p{margin:0;color:#aeb8dd;font-size:12px;}
+.leaflet-popup-tip{background:rgba(8,10,24,.92);border:1px solid var(--accent,var(--cyan));box-shadow:none;}
+.leaflet-popup-close-button{color:var(--accent,var(--cyan))!important;}
+.leaflet-popup-close-button:hover{color:#fff!important;}
+.pp-pink{--accent:var(--pink);--accent-glow:rgba(255,45,149,.45);}
+.pp-cyan{--accent:var(--cyan);--accent-glow:rgba(0,229,255,.4);}
+.pp-yellow{--accent:var(--yellow);--accent-glow:rgba(255,212,0,.4);}
+.pp-green{--accent:var(--green);--accent-glow:rgba(57,255,20,.4);}
+.pp-purple{--accent:var(--purple);--accent-glow:rgba(197,108,255,.4);}
+
+/* ---------- 控件 ---------- */
+.leaflet-bar{border:none;box-shadow:0 0 12px rgba(0,229,255,.22);}
+.leaflet-bar a{background:rgba(8,10,24,.9);color:var(--cyan);
+  border-bottom:1px solid rgba(0,229,255,.28);width:38px;height:38px;line-height:38px;font-size:18px;}
+.leaflet-bar a:hover{background:#141a38;color:var(--pink);}
+.leaflet-control-attribution{background:rgba(5,6,15,.72)!important;color:#7b88b5!important;font-size:10px;}
+.leaflet-control-attribution a{color:var(--cyan)!important;}
+.leaflet-control-zoom{margin-top:14px;}
+
+/* ---------- HUD ---------- */
+.hud{position:absolute;z-index:1000;background:var(--panel);
+  border:1px solid rgba(0,229,255,.35);border-radius:12px;
+  box-shadow:0 0 18px rgba(0,229,255,.14);backdrop-filter:blur(6px);}
+.hud-top{left:14px;top:14px;padding:10px 16px;pointer-events:none;}
+.hud-top h1{margin:0;font-size:22px;font-weight:900;font-style:italic;letter-spacing:2px;line-height:1.1;
+  color:#fff;text-shadow:0 0 8px var(--pink),0 0 18px rgba(255,45,149,.55);}
+.hud-top h1 span{color:#fff;text-shadow:0 0 8px var(--cyan),0 0 18px rgba(0,229,255,.55);margin-left:7px;}
+.hud-top p{margin:3px 0 0;font-size:10px;letter-spacing:3px;color:#8fa0d4;}
+
+.legend{right:14px;bottom:26px;padding:0;width:178px;overflow:hidden;}
+.legend button{width:100%;border:0;background:transparent;color:var(--cyan);font-weight:700;
+  letter-spacing:2px;font-size:13px;padding:10px 12px;text-align:left;cursor:pointer;font-family:inherit;}
+.legend ul{list-style:none;margin:0;padding:4px 10px 10px;}
+.legend.collapsed ul{display:none;}
+.legend li{display:flex;align-items:center;gap:9px;padding:7px 4px;font-size:12.5px;cursor:pointer;
+  border-radius:7px;color:#c8d1f4;}
+.legend li:hover,.legend li.active{background:rgba(0,229,255,.09);color:#fff;}
+.legend .dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px;background:var(--d);
+  box-shadow:0 0 7px var(--d);}
+
+.hud-btn{position:absolute;z-index:1000;right:14px;top:14px;width:auto;min-width:64px;height:40px;
+  padding:0 14px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;
+  letter-spacing:1px;color:var(--cyan);background:var(--panel);
+  border:1px solid rgba(0,229,255,.45);box-shadow:0 0 12px rgba(0,229,255,.18);}
+.hud-btn:active{color:var(--pink);border-color:var(--pink);}
+
+#bootErr{display:none;position:absolute;inset:0;z-index:2000;place-items:center;
+  background:var(--ink);color:var(--pink);text-align:center;padding:30px;font-size:14px;line-height:1.8;}
+
+@media (max-width:640px){
+  .hud-top{padding:8px 12px;}
+  .hud-top h1{font-size:17px;}
+  .hud-top p{font-size:9px;letter-spacing:2px;}
+  .legend{width:148px;right:10px;bottom:18px;}
+  .legend ul{padding-bottom:8px;}
+  .legend li{font-size:12px;padding:6px 4px;}
+  .hud-btn{right:10px;top:10px;height:36px;font-size:12px;}
+  .leaflet-popup-content{min-width:150px;max-width:62vw;}
+}
+</style>
+</head>
+<body>
+
+<div id="map" role="application" aria-label="GTA 霓虹校园地图"></div>
+
+<div class="hud hud-top">
+  <h1>GTA<span>CAMPUS</span></h1>
+  <p>NEON CAMPUS MAP · AMAP</p>
+</div>
+
+<button class="hud-btn" id="recenterBtn" type="button">◎ 中心</button>
+
+<div class="hud legend collapsed" id="legend">
+  <button id="legendToggle" type="button">图例 ▾</button>
+  <ul id="legendList"></ul>
+</div>
+
+<div id="bootErr">地图脚本加载失败<br>请检查网络后刷新（Leaflet CDN 不可达）</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============ 0. CDN 加载（jsDelivr 主，unpkg 备；保证 Leaflet 先于插件就绪） ============ */
+function loadScript(src, fallback){
+  return new Promise(function(resolve,reject){
+    var s=document.createElement('script');
+    s.async=true;
+    s.src=src;
+    s.onload=function(){resolve();};
+    s.onerror=function(){
+      if(!fallback){reject(new Error('CDN unavailable: '+src));return;}
+      var f=document.createElement('script');
+      f.async=true;
+      f.src=fallback;
+      f.onload=function(){resolve();};
+      f.onerror=function(){reject(new Error('CDN fallback unavailable'));};
+      document.head.appendChild(f);
+    };
+    document.head.appendChild(s);
+  });
+}
+
+loadScript('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
+           'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js')
+  .then(function(){
+    return loadScript(
+      'https://cdn.jsdelivr.net/npm/leaflet.tilelayer.colorfilter@1.2.5/src/leaflet-tilelayer-colorfilter.min.js',
+      'https://unpkg.com/leaflet.tilelayer.colorfilter@1.2.5/src/leaflet-tilelayer-colorfilter.min.js');
+  })
+  .then(init)
+  .catch(function(){document.getElementById('bootErr').style.display='grid';});
+
+/* ============ 1. 场景数据（坐标按高德瓦片校准，直接使用，不做任何坐标系转换） ============ */
+var CENTER=[43.91361,125.39697], INIT_ZOOM=17;
+var TAP_TOLERANCE=25;          // 与 map.options.tapTolerance 对齐
+var DEDUP_MS=380;
+
+/* 西门为给定精确坐标；其余 4 点为中心点周边的相对摆位，上线前可在这一个数组里直接改坐标 */
+var SPOTS=[
+  {name:'安全屋', lat:43.91442, lng:125.39545, color:'#ff2d95', popupClass:'pp-pink',
+   desc:'任务结束后的藏身点，进入即可保存进度、甩掉追兵。',
+   svg:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>'},
+  {name:'图书馆', lat:43.91378, lng:125.39612, color:'#00e5ff', popupClass:'pp-cyan',
+   desc:'情报检索中枢，安静区域，开火会触发通缉热度。',
+   svg:'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a2 2 0 0 1 2 2 2 2 0 0 1 2-2h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1z"/>'},
+  {name:'食堂', lat:43.91272, lng:125.39766, color:'#ffd400', popupClass:'pp-yellow',
+   desc:'补给点：回血套餐与能量饮料，营业时段人多眼杂。',
+   svg:'<path d="M3 2v7c0 1.1.9 2 2 2a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>'},
+  {name:'体育场', lat:43.91496, lng:125.39812, color:'#39ff14', popupClass:'pp-green',
+   desc:'开放地形，适合载具追逐与耐力挑战，掩体稀少。',
+   svg:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>'},
+  {name:'西门', lat:43.911905, lng:125.391629, color:'#c56cff', popupClass:'pp-purple',
+   desc:'校区西侧出入口，接驳主干道，撤离路线起点。',
+   svg:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'}
+];
+
+function init(){
+  /* ============ 2. 地图（Leaflet 1.9.4：tap 仅提前派发 click，tapTolerance 控制触摸抖动容差） ============ */
+  var map=L.map('map',{
+    center:CENTER,
+    zoom:INIT_ZOOM,
+    minZoom:3,
+    maxZoom:18,
+    tap:true,              // 1.9.4 下为兼容选项，提前派发 click
+    tapTolerance:TAP_TOLERANCE,
+    zoomControl:true,
+    dragging:true,
+    touchZoom:true,        // 捏合缩放
+    doubleClickZoom:true,
+    scrollWheelZoom:true,
+    attributionControl:true
+  });
+
+  /* ============ 3. 高德瓦片 + GTA 暗黑霓虹滤镜（colorFilter 工厂 API，只作用于瓦片 canvas） ============ */
+  L.tileLayer.colorFilter(
+    'https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',
+    {
+      subdomains:'1234',
+      maxZoom:18,
+      maxNativeZoom:18,
+      attribution:'&copy; <a href="https://amap.com/" rel="noopener">高德地图 AutoNavi</a>',
+      filter:[
+        'grayscale:100%',
+        'invert:100%',
+        'contrast:118%',
+        'brightness:88%',
+        'sepia:32%',
+        'hue-rotate:250deg',
+        'saturate:210%'
+      ]
+    }
+  ).addTo(map);
+
+  /* ============ 4. 扫描线 + 暗角 FX pane（500 层，pointer-events:none，不碰 marker/tile） ============ */
+  var fxPane=map.createPane('fxPane');
+  fxPane.style.zIndex='500';
+  fxPane.style.pointerEvents='none';
+  var fx=document.createElement('div');
+  fx.className='gta-fx';
+  fxPane.appendChild(fx);
+
+  /* ============ 5. 五个 divIcon 标记 + 移动端轻触/微动/拖拽判定 ============ */
+  var legendList=document.getElementById('legendList');
+  var markers=[];
+
+  SPOTS.forEach(function(spot){
+    var icon=L.divIcon({
+      className:'',
+      iconSize:[38,38],
+      iconAnchor:[19,19],
+      popupAnchor:[0,-20],
+      html:'<div class="gta-blip" style="--blip:'+spot.color+'">'
+          + '<span class="blip-pulse"></span>'
+          + '<span class="blip-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+          + 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+spot.svg+'</svg></span>'
+          + '<span class="blip-label">'+spot.name+'</span></div>'
+    });
+
+    var marker=L.marker([spot.lat,spot.lng],{icon:icon,keyboard:true,alt:spot.name,riseOnHover:true});
+
+    marker.bindPopup(
+      '<h3>'+spot.name+'</h3><p>'+spot.desc+'</p>',
+      {className:'gta-popup '+spot.popupClass, minWidth:170, autoPan:true, autoPanPadding:L.point(28,28), closeButton:true}
+    );
+
+    /* click/tap 双绑去重：1.9.4 无独立 tap 事件，tap 监听为前向兜底，真正生效的是 click */
+    var lastFire=0;
+    function openOnce(){
+      var now=Date.now();
+      if(now-lastFire<DEDUP_MS){return;}
+      lastFire=now;
+      marker.openPopup();
+    }
+    marker.on('click tap',openOnce);
+
+    /* 触摸位移守卫：位移超过 tapTolerance 视为拖图，吞掉随后的 click；8px 级微动不受影响 */
+    marker.on('add',function(){
+      var el=marker.getElement();
+      if(!el){return;}
+      var startX=0,startY=0,armed=false,cancelled=false;
+      L.DomEvent.on(el,'touchstart',function(e){
+        var t=e.touches[0];
+        startX=t.clientX;startY=t.clientY;armed=true;cancelled=false;
+      });
+      L.DomEvent.on(el,'touchmove',function(e){
+        if(!armed){return;}
+        var t=e.touches[0];
+        if(Math.hypot(t.clientX-startX,t.clientY-startY)>TAP_TOLERANCE){cancelled=true;}
+      });
+      L.DomEvent.on(el,'touchend',function(){
+        if(cancelled){
+          L.DomEvent.on(el,'click',function swallow(ev){
+            L.DomEvent.stopPropagation(ev);
+            L.DomEvent.preventDefault(ev);
+            L.DomEvent.off(el,'click',swallow);
+          });
+        }
+        window.setTimeout(function(){armed=false;cancelled=false;},450);
+      });
+      L.DomEvent.on(el,'touchcancel',function(){armed=false;cancelled=false;});
+    });
+
+    marker.addTo(map);
+    markers.push(marker);
+
+    /* 图例 */
+    var li=document.createElement('li');
+    li.innerHTML='<span class="dot" style="--d:'+spot.color+'"></span><span>'+spot.name+'</span>';
+    li.addEventListener('click',function(){
+      map.flyTo([spot.lat,spot.lng],Math.max(17,map.getZoom()),{duration:.6});
+      marker.openPopup();
+      var nodes=legendList.querySelectorAll('li');
+      nodes.forEach(function(n){n.classList.remove('active');});
+      li.classList.add('active');
+    });
+    legendList.appendChild(li);
+  });
+
+  /* 弹窗关闭时清掉图例高亮 */
+  map.on('popupclose',function(){
+    legendList.querySelectorAll('li').forEach(function(n){n.classList.remove('active');});
+  });
+
+  /* ============ 6. HUD 交互 ============ */
+  document.getElementById('recenterBtn').addEventListener('click',function(){
+    map.flyTo(CENTER,INIT_ZOOM,{duration:.6});
+    map.closePopup();
+  });
+  var legend=document.getElementById('legend');
+  document.getElementById('legendToggle').addEventListener('click',function(){
+    legend.classList.toggle('collapsed');
+  });
+  if(window.innerWidth>640){legend.classList.remove('collapsed');}
+}
+})();
+</script>
+</body>
+</html>
