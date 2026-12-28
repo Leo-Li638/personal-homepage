@@ -25,6 +25,13 @@
       zh: "更多城市接入中",
       en: "More cities coming soon"
     },
+    /* 技能与附加价值动态（services.html 价值看板唯一数据源）：追加新条目即可，页面按时间倒序自动渲染 */
+    valueLog: [
+      { date: "2026-12-28", tag: "新增服务", title: "视频号下载器安装配置上线", detail: "开源工具下载校验 + 证书与系统代理配置 + 微信缓存注入检查 + 手把手使用教学，仅限个人学习与自有内容备份用途，¥29 起" },
+      { date: "2026-12-21", tag: "技能沉淀", title: "移动端与自动化服务线成型", detail: "DSH Go 手机端配置、DeepSeek Harness 引擎配置、n8n / Dify 工作流自动化均进入正式服务清单" },
+      { date: "2026-12-13", tag: "技能沉淀", title: "Codex + DeepSeek 省钱方案与 OpenAI 账号配置交付流程固化", detail: "注册引导、密钥与模型端点配置、跑通验收，单次 1–2 小时" },
+      { date: "2026-11-18", tag: "服务范围", title: "可约当面城市更新至 6 城", detail: "东莞（常驻）/ 广州 / 深圳 / 长春 / 上海 / 长沙，其余地区远程同价" }
+    ],
     /* 独立地点（不参与服务城市列表，也不进 JSON-LD areaServed）：长春师范大学校区 */
     campus: {
       id: "changchun-normal-university",
@@ -186,6 +193,20 @@
         (lang === "en" ? "Open in AMap ↗" : "在高德打开 ↗") + '</a>' : '') +
       '</div>' +
       '</div>';
+  };
+
+  /* 价值看板：按日期倒序返回条目，limit 可选 */
+  DATA.valueEntries = function (limit) {
+    var sorted = DATA.valueLog.slice().sort(function (a, b) { return b.date < a.date ? -1 : 1; });
+    return typeof limit === "number" ? sorted.slice(0, limit) : sorted;
+  };
+
+  /* 价值看板头部统计：条目数与最近更新日期 */
+  DATA.valueStats = function () {
+    return {
+      total: DATA.valueLog.length,
+      updated: DATA.valueEntries(1)[0] ? DATA.valueEntries(1)[0].date : DATA.updated
+    };
   };
 
   window.SITE_DATA = DATA;
