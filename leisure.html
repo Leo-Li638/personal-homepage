@@ -65,7 +65,7 @@
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
     background:var(--bg);color:var(--ink);line-height:1.7;}
   .bg{position:fixed;inset:0;z-index:-2;
-    background:#d7e6ef url(assets/mondstadt-hero.jpg) center/cover no-repeat;
+    background:#d7e6ef url(assets/mondstadt-hero.jpg) center/cover no-repeat;background-image:image-set(url(assets/mondstadt-hero.avif) type("image/avif"),url(assets/mondstadt-hero.webp) type("image/webp"),url(assets/mondstadt-hero.jpg) type("image/jpeg"));background-size:cover;background-position:center;background-repeat:no-repeat;
     background-image:image-set(url(assets/hero-1280.webp) type("image/webp"),url(assets/hero-1280.jpg) type("image/jpeg"));
     background-position:center;background-size:cover;background-repeat:no-repeat;
     filter:blur(3px) saturate(1.12);transform:scale(1.1);
@@ -366,7 +366,7 @@
     transition:opacity .14s ease-out,visibility .14s ease-out,transform .14s ease-out;}
   #splash.hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
   #splash.leaving{opacity:0;transform:scale(1.008);} /* 只用 transform/opacity，避免移动端 filter 掉帧 */
-  .splash-bg{position:absolute;inset:0;background:#04060b url(assets/mondstadt-hero.jpg) center/cover no-repeat;
+  .splash-bg{position:absolute;inset:0;background:#04060b url(assets/mondstadt-hero.jpg) center/cover no-repeat;background-image:image-set(url(assets/mondstadt-hero.avif) type("image/avif"),url(assets/mondstadt-hero.webp) type("image/webp"),url(assets/mondstadt-hero.jpg) type("image/jpeg"));
     background-image:image-set(url(assets/hero-1280.webp) type("image/webp"),url(assets/hero-1280.jpg) type("image/jpeg"));
     background-position:center;background-size:cover;background-repeat:no-repeat;
     filter:brightness(.5) saturate(.94);transform:scale(1.06);animation:sp-ken 30s ease-in-out infinite alternate;}
@@ -575,7 +575,6 @@
     .sa-panel-grid{grid-template-columns:1fr;gap:18px;}
     .sa-panel-col h3{margin-bottom:6px;}
     .sa-panel-item{padding:8px 0;}
-#sp-npc.driving}
   @media(prefers-reduced-motion:reduce){#splash *{animation:none!important;}}
 
 /* ===== Preloader（苹果式极简：近黑底 + 细环 + 细线进度） ===== */
@@ -2797,7 +2796,7 @@ function renderContent(t){
       if(sleepy&&!wasSleepy&&!sleepShown){ sleepShown=true; npcEl.classList.add('sleepy');
         if(document.visibilityState==='visible'&&!talkEl.classList.contains('show')) talk(t.sleep||'Zzz…',3200); }
       if(!sleepy&&sleepShown){ sleepShown=false; npcEl.classList.remove('sleepy'); }
-      if(engine&&!driveHeld&&!sleepy&&state==='idle'&&walkTarget==null&&danceEnd<=0&&document.visibilityState==='visible'
+      if(engine&&!sleepy&&state==='idle'&&walkTarget==null&&danceEnd<=0&&document.visibilityState==='visible'
          &&!talkEl.classList.contains('show')&&now>=nextActT){
         const a=pickAct(); dbg.acts.push(a); doAct(a); }
       if(sleepy&&dbg.ticks%3===0)fx('zzz',1);
@@ -3040,73 +3039,18 @@ function renderContent(t){
     /* 2D-first：不再让 Three.js/GLB 阻塞首屏，保留相同交互接口。 */
 
     const gl3d={ready:false,pose:function(){},spinNow:function(){},party:function(){},stats:function(){return null;}};
-    /* 键盘驾驶（bruno-simon 小车风）：方向键/WASD + 漂移胎痕 + H 喇叭 */
-    var keys={}, skidT=0, driveTipped=false, driveHeading=Math.PI, driveHeld=false,
-        driftHeld=false, speedLineT=0, drivePad=document.getElementById('npc-drive-pad'),
-        driveHud=document.getElementById('npc-drive-hud'),
-        driveSpeedEl=document.getElementById('npc-drive-speed'),
-        driveModeEl=document.getElementById('npc-drive-mode');
-    window.__driveDbg={keys:keys,st:function(){return state;},heading:function(){return driveHeading;}};
-    function setDriveKey(k,on){
-      keys[k]=!!on;
-      if(drivePad){ var btn=drivePad.querySelector('[data-key="'+k+'"]'); if(btn) btn.classList.toggle('on',!!on); }
-    }
-    function honk(){ sfx.honk(); fx('note',3); }
-    function dropSkid(px,py,ang,strength){
-      var n=document.createElement('i'); n.className='npc-skid';
-      n.style.left=(px-15)+'px'; n.style.top=(py-3)+'px';
-      n.style.transform='rotate('+ang+'deg)';
-      n.style.opacity=Math.min(.72,Math.max(.24,strength||.42));
-      document.body.appendChild(n);
-      setTimeout(function(){ if(n.parentNode)n.parentNode.removeChild(n); },1350); }
-    function spawnSpeedLine(px,py,ang,speed){
-      var n=document.createElement('span'); n.className='npc-speed';
-      n.style.left=(px-20)+'px'; n.style.top=py+'px'; n.style.animation='none';
-      n.style.opacity=Math.min(.72,.2+speed/1100);
-      n.style.transform='rotate('+ang+'deg)';
-      document.body.appendChild(n);
-      var move=n.animate([
-        {transform:'rotate('+ang+'deg) translateX(0)',opacity:n.style.opacity},
-        {transform:'rotate('+ang+'deg) translateX(-34px) scaleX(.16)',opacity:0}
-      ],{duration:360+Math.random()*240,easing:'cubic-bezier(.2,.6,.3,1)'});
-      move.onfinish=function(){ n.remove(); };
-    }
-    document.addEventListener('keydown',function(e){
-      if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
-      var k=e.key.toLowerCase();
-      if(k==='arrowup'||k==='arrowdown'||k==='arrowleft'||k==='arrowright'||k==='w'||k==='a'||k==='s'||k==='d'){
-        setDriveKey(k,true); if(engine&&(k.indexOf('arrow')===0)) e.preventDefault(); }
-      if(k==='shift') setDriveKey('shift',true);
-      if(k==='h'&&engine&&!keys.h){ setDriveKey('h',true); honk(); }
-    });
-    document.addEventListener('keyup',function(e){
-      var k=e.key.toLowerCase(); setDriveKey(k,false); if(k==='h') setDriveKey('h',false);
-    });
-    addEventListener('blur',function(){ for(var k in keys) setDriveKey(k,false); });
-    if(drivePad){
-      Array.prototype.slice.call(drivePad.querySelectorAll('[data-key]')).forEach(function(btn){
-        var k=btn.getAttribute('data-key');
-        function press(e){ e.preventDefault(); if(k==='h'){ if(!keys.h)honk(); setDriveKey('h',true); return; }
-          try{btn.setPointerCapture(e.pointerId);}catch(err){} setDriveKey(k,true); }
-        function release(e){ if(e)e.preventDefault(); setDriveKey(k,false); }
-        btn.addEventListener('pointerdown',press);
-        btn.addEventListener('pointerup',release);
-        btn.addEventListener('pointercancel',release);
-        btn.addEventListener('lostpointercapture',release);
-      });
-    }
     /* 尺寸缓存：避免 rAF 每帧强制同步布局（layout thrashing），250ms 节流 + 事件即时重测 */
     let npcW=132,npcH=224,lastMeasure=-1e9;
     function measureNpc(){ npcW=npcEl.offsetWidth||132; npcH=npcEl.offsetHeight||224; }
     (function frame(t){
       requestAnimationFrame(frame);
+      if(document.visibilityState!=='visible')return;
       if(lowPowerNpc&&t-lastNpcFrame<32)return;
       lastNpcFrame=t;
       const dt=Math.min(.032,(t-lastT)/1000)||.016; lastT=t;
       if(t-lastMeasure>250){ measureNpc(); lastMeasure=t; }
       const w=npcW, h=npcH, groundY=H-h-4;
       if(engine){
-        driveHeld=false; driftHeld=false;
         if(state==='air'){ vy+=2500*dt; x+=vx*dt; y+=vy*dt;
           if(x<4){x=4;vx=Math.abs(vx)*.5;}
           if(x>W-w-4){x=W-w-4;vx=-Math.abs(vx)*.5;}
@@ -3118,56 +3062,12 @@ function renderContent(t){
               if(Math.abs(iv)>820){ setMood('dizzy',1800); fx('star',5); talk(pick(L().dizzy)||'',2400); }
               if(walkTarget==null&&patT<0&&Math.random()<.35)talk(L().land,1800); } } }
         if(state==='idle'){
-          var throttle=(keys.arrowup||keys.w?1:0)-(keys.arrowdown||keys.s?1:0);
-          var steer=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0);
-          var speed=Math.hypot(vx,vy), forward=vx*Math.cos(driveHeading)+vy*Math.sin(driveHeading);
-          if(throttle||steer||speed>24){
-            driveHeld=true; driftHeld=!!keys.shift||(speed>480&&Math.abs(steer)>.7);
-            if(walkTarget!=null)stopWalk();
-            if(throttle){
-              var accel=forward*throttle<0?1750:850;
-              vx+=Math.cos(driveHeading)*throttle*accel*dt;
-              vy+=Math.sin(driveHeading)*throttle*accel*dt;
-            }
-            if(speed>22&&steer){
-              var turnDir=forward<0?-1:1;
-              driveHeading+=steer*turnDir*1.75*Math.min(1,speed/380)*dt;
-            }
-            var targetSpeed=Math.hypot(vx,vy);
-            if(targetSpeed>1){
-              var targetVx=Math.cos(driveHeading)*targetSpeed, targetVy=Math.sin(driveHeading)*targetSpeed;
-              var grip=driftHeld?1.35:6.4, blend=1-Math.exp(-grip*dt);
-              vx+=(targetVx-vx)*blend; vy+=(targetVy-vy)*blend;
-            }
-            var drag=Math.exp(-(throttle?.46:1.65)*dt); vx*=drag; vy*=drag;
-            var capped=Math.hypot(vx,vy), cap=driftHeld?860:680;
-            if(capped>cap){ vx=vx/capped*cap; vy=vy/capped*cap; }
-            x+=vx*dt; y+=vy*dt;
-            if(x<4){x=4;vx=Math.abs(vx)*.38;} if(x>W-w-4){x=W-w-4;vx=-Math.abs(vx)*.38;}
-            if(y<6){y=6;vy=Math.abs(vy)*.38;} if(y>H-h-4){y=H-h-4;vy=-Math.abs(vy)*.38;}
-            rotTarget=Math.max(-22,Math.min(22,steer*22*Math.min(1,speed/360)));
-            if(!driveTipped){ driveTipped=true; talk((document.documentElement.lang==='en')?'ARROWS/WASD to steer · SHIFT to drift · H to honk':'方向键/WASD 转向 · Shift 漂移 · H 喇叭',3600); }
-            var nowT=performance.now(), markSpeed=Math.hypot(vx,vy), ang=Math.atan2(vy,vx)*180/Math.PI;
-            if(driftHeld&&markSpeed>260&&nowT-skidT>74){ skidT=nowT;
-              var px=Math.cos((ang+90)*Math.PI/180)*8, py=Math.sin((ang+90)*Math.PI/180)*8,
-                  rearX=x+w/2-Math.cos(driveHeading)*w*.18, rearY=y+h*.86-Math.sin(driveHeading)*h*.16;
-              dropSkid(rearX+px,rearY+py,ang,markSpeed/900); dropSkid(rearX-px,rearY-py,ang,markSpeed/900); }
-            if(markSpeed>430&&nowT-speedLineT>64){ speedLineT=nowT;
-              spawnSpeedLine(x+w/2-Math.cos(driveHeading)*w*.35,y+h*.7-Math.sin(driveHeading)*h*.22,ang,markSpeed); }
-          } else {
-            driveHeld=false; driftHeld=false;
-            var coast=Math.exp(-2.8*dt); vx*=coast; vy*=coast;
-            if(Math.hypot(vx,vy)>2){ x+=vx*dt; y+=vy*dt; }
-            else { vx=vy=0; y+=(groundY-y)*.035; }
-            rotTarget*=.92;
-          }
+          var coast=Math.exp(-2.8*dt); vx*=coast; vy*=coast;
+          if(Math.hypot(vx,vy)>2){ x+=vx*dt; y+=vy*dt; }
+          else { vx=vy=0; y+=(groundY-y)*.035; }
+          rotTarget*=.92;
         }
         rot+=((state==='grab'?Math.max(-14,Math.min(14,vel.x*.012)):(state==='air'?Math.max(-16,Math.min(16,vx*.014)):rotTarget))-rot)*.15;
-        npcEl.classList.toggle('driving',driveHeld);
-        document.body.classList.toggle('npc-driving',driveHeld);
-        if(driveHud) driveHud.setAttribute('aria-hidden',driveHeld?'false':'true');
-        if(driveSpeedEl) driveSpeedEl.textContent=String(Math.min(199,Math.round(Math.hypot(vx,vy)*.22))).padStart(3,'0');
-        if(driveModeEl) driveModeEl.textContent=driftHeld?(document.documentElement.lang==='en'?'Drift':'漂移'):(state==='air'?'Air':(document.documentElement.lang==='en'?'Drive':'驾驶'));
         let sx=1,sy=1,p;
         p=(t-landT)/320; if(p>=0&&p<1){ const k=1-p; sy=1-.18*k*k; sx=1+.14*k*k; }
         p=(t-patT)/300; if(p>=0&&p<1){ const k=1-p; sy=1+.1*k; sx=1-.08*k; }
@@ -3223,7 +3123,7 @@ function renderContent(t){
       tx=(mx/innerWidth-.5)*22; ty=(my/innerHeight-.5)*14; glow.style.opacity=1; },{passive:true});
     document.documentElement.addEventListener('mouseleave',function(){ glow.style.opacity=0; });
     const bg=document.querySelector('.bg'), sbg=document.querySelector('.splash-bg');
-    (function loop(){ gx+=(mx-gx)*.12; gy+=(my-gy)*.12; bx+=(tx-bx)*.06; by+=(ty-by)*.06;
+    (function loop(){ requestAnimationFrame(loop); if(document.visibilityState!=='visible')return; gx+=(mx-gx)*.12; gy+=(my-gy)*.12; bx+=(tx-bx)*.06; by+=(ty-by)*.06;
       glow.style.transform='translate('+gx.toFixed(1)+'px,'+gy.toFixed(1)+'px)';
       if(bg) bg.style.translate=bx.toFixed(1)+'px '+by.toFixed(1)+'px';
       if(sbg) sbg.style.translate=(bx*1.5).toFixed(1)+'px '+(by*1.5).toFixed(1)+'px';
@@ -3239,7 +3139,7 @@ function renderContent(t){
   for(let i=0;i<N;i++) seeds.push({ x:Math.random()*innerWidth, y:Math.random()*innerHeight,
     r:1+Math.random()*1.7, sp:.22+Math.random()*.5, ph:Math.random()*6.28,
     swy:.35+Math.random()*.75, o:.22+Math.random()*.35 });
-  (function tick(){ ctx.clearRect(0,0,sw,sh);
+  (function tick(){ requestAnimationFrame(tick); if(document.visibilityState!=='visible')return; ctx.clearRect(0,0,sw,sh);
     const t=performance.now()/1000, gust=Math.sin(t*.21)*.55+Math.cos(t*.09)*.35;
     for(const s of seeds){ s.x+=s.sp+gust*.5; s.y+=Math.sin(t*s.swy+s.ph)*.35;
       if(s.x>sw+14){ s.x=-14; s.y=Math.random()*sh; }
