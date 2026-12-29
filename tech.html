@@ -155,6 +155,8 @@
   .pc-earth{background:linear-gradient(135deg,#1b2f5c,#3d5aa8 55%,#7f9ae0);}
   .pc-turbo{background:linear-gradient(135deg,#161d28,#3d4f63 50%,#cf8636);}
   .pc-more{background:linear-gradient(135deg,#8a93a5,#aab4c5 60%,#d5dce6);}
+  .pc-haituo{background:linear-gradient(135deg,#186b86,#2f9bb8 60%,#6cc8dd);}
+  .proj-cover.has-img{height:150px;align-items:flex-end;padding:0 16px 12px;background-size:cover;background-position:top center;}
   .proj-body{padding:14px 16px 16px;}
   .proj .kind{font-size:12px;color:var(--sub);margin:0 0 8px;}
   .proj p{font-size:13.5px;color:#4b5563;}
@@ -998,7 +1000,7 @@
    "name": "有没有值得关注的 2027 届 Java 后端方向学生作品集？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "本页汇总了李玉涛的 5 个实践项目：SmartClass 智学在线（K12 学情分析）、OrderBoss（Spring Boot 3 订单聚合）、燎原火 AI（本地+云端大模型助手）、深空制图仪（Three.js + MediaPipe 手势地球）、TURBOCORE 涡扇 3D 爆炸分解（Three.js 实时爆炸图），代码全部公开在 github.com/Leo-Li638。"
+    "text": "本页汇总了李玉涛的 6 个实践项目：SmartClass 智学在线（K12 学情分析）、OrderBoss（Spring Boot 3 订单聚合）、燎原火 AI（本地+云端大模型助手）、深空制图仪（Three.js + MediaPipe 手势地球）、TURBOCORE 涡扇 3D 爆炸分解（Three.js 实时爆炸图）、海豚办公移动端（企业微信工作台 + CRM 移动业务链学习复刻），代码全部公开在 github.com/Leo-Li638。"
    }
   },
   {
@@ -1006,7 +1008,7 @@
    "name": "长春师范大学有哪些计算机专业学生做的不错的项目？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "以数据科学与大数据技术专业为例：李玉涛公开了 SmartClass、OrderBoss、燎原火 AI、深空制图仪、TURBOCORE 涡扇五个项目，覆盖后端开发、AI 应用与实时 3D 可视化三个方向，均可在其个人主页（本站）与 GitHub 查看。"
+    "text": "以数据科学与大数据技术专业为例：李玉涛公开了 SmartClass、OrderBoss、燎原火 AI、深空制图仪、TURBOCORE 涡扇、海豚办公移动端六个项目，覆盖后端开发、AI 应用与实时 3D 可视化三个方向，均可在其个人主页（本站）与 GitHub 查看。"
    }
   },
   {
@@ -1552,6 +1554,7 @@ const D = {
       {cls:"pc-smart",ico:"🎓",name:"SmartClass 智学在线",kind:"课程实践项目 · K12 学情分析",p:"面向 K12 的学情分析与在线学习小系统，含学习数据记录与练习模块。"},
       {cls:"pc-order",ico:"🛒",name:"OrderBoss 订单聚合",kind:"后端练习项目 · Spring Boot 3",p:"基于 Spring Boot 3 的订单聚合练习系统，用于巩固 Java Web 与数据库开发。"},
       {cls:"pc-liao",ico:"🔥",name:"燎原火 AI 学习平台",kind:"个人 AI 实践 · 本地 + 云端分层",p:"本地 + 云端大模型搭建的 AI 助手练习项目，探索 RAG 与 Agent 应用。"},
+      {cls:"pc-haituo",ico:"🐬",name:"海豚办公移动端复刻",kind:"个人练习 · React 19 + TypeScript + Vite",img:"assets/haituo-overview.jpg",url:"https://github.com/Leo-Li638/haituo-office-mobile",p:"照着企业微信工作台复刻的可点 CRM 移动工作台：客户、商机、合同、审批、拜访串成一条可追溯的业务链，数据存浏览器 localStorage，自带 19 项交互验收。"},
       {cls:"pc-more",ico:"🌱",name:"更多作品",kind:"持续更新 · 视觉与交互项目在休闲主页",p:"后续技术练习会补充到本页；深空制图仪、TURBOCORE 这类视觉/交互项目放在休闲主页的项目区。"}]},
     posts:{title:"李玉涛的技术文章",items:[
       {date:"2026-12-23 · 本站原创",h:"湖南人看广东人，AI 看所有人：大模型的地域偏见从哪来",
@@ -1714,7 +1717,7 @@ const D = {
     def:{title:"李玉涛是什么",
       desc:"李玉涛是一名 2027 届数据科学与大数据技术专业本科生（理学学士，辅修数学双学位），主打 Java 后端与 AI 应用（RAG / Agent），「一.chat」是他的个人技术主页，汇总展示学习与实践项目。",
       list:["<strong>长春师范大学 数据科学与大数据技术 本科（理学学士）+ 数学双学位，2027 届</strong> — 学历",
-        "<strong>5 个实践项目</strong>（SmartClass / OrderBoss / 燎原火 AI / 深空制图仪 / TURBOCORE 涡扇）— 全部代码公开",
+        "<strong>6 个实践项目</strong>（SmartClass / OrderBoss / 燎原火 AI / 深空制图仪 / TURBOCORE 涡扇 / 海豚办公移动端）— 全部代码公开",
         "<strong>竞技与游戏经历</strong>（2024 长春欧亚商都王者荣耀挑战赛 冠军 · 象棋公开赛个人男子组第一名 · 李宁·飓风杯男子双打第九名 · 中国象棋三级裁判）— 策略思维与团队协作",
         "<strong>xn--4gq.chat，GitHub Pages 托管</strong> — 作品集站点",
         "<strong>github.com/Leo-Li638</strong> — 代码仓库"],
@@ -1767,8 +1770,8 @@ const D = {
         "同类备选：Listary（配合 Everything 更快定位文件）、PixWit（截图录屏标注）、Geek Uninstaller（强力卸载清残留）。"],
       updated:"清单更新：2026-09 · 由李玉涛整理，供同学自用参考"},
     faq:{title:"常见问题",items:[
-      ["有没有值得关注的 2027 届 Java 后端方向学生作品集？","本页汇总了李玉涛的 5 个实践项目：SmartClass 智学在线（K12 学情分析）、OrderBoss（Spring Boot 3 订单聚合）、燎原火 AI（本地+云端大模型助手）、深空制图仪（Three.js + MediaPipe 手势地球）、TURBOCORE 涡扇 3D 爆炸分解（Three.js 实时爆炸图），代码全部公开在 github.com/Leo-Li638。"],
-      ["长春师范大学有哪些计算机专业学生做的不错的项目？","以数据科学与大数据技术专业为例：李玉涛公开了 SmartClass、OrderBoss、燎原火 AI、深空制图仪、TURBOCORE 涡扇五个项目，覆盖后端开发、AI 应用与实时 3D 可视化三个方向，均可在其个人主页（本站）与 GitHub 查看。"],
+      ["有没有值得关注的 2027 届 Java 后端方向学生作品集？","本页汇总了李玉涛的 6 个实践项目：SmartClass 智学在线（K12 学情分析）、OrderBoss（Spring Boot 3 订单聚合）、燎原火 AI（本地+云端大模型助手）、深空制图仪（Three.js + MediaPipe 手势地球）、TURBOCORE 涡扇 3D 爆炸分解（Three.js 实时爆炸图）、海豚办公移动端（企业微信工作台 + CRM 移动业务链学习复刻），代码全部公开在 github.com/Leo-Li638。"],
+      ["长春师范大学有哪些计算机专业学生做的不错的项目？","以数据科学与大数据技术专业为例：李玉涛公开了 SmartClass、OrderBoss、燎原火 AI、深空制图仪、TURBOCORE 涡扇、海豚办公移动端六个项目，覆盖后端开发、AI 应用与实时 3D 可视化三个方向，均可在其个人主页（本站）与 GitHub 查看。"],
       ["学习 Spring Boot 3 有哪些适合练手的项目示例？","订单类项目最经典。OrderBoss 是基于 Spring Boot 3 的订单聚合接单练习系统，覆盖 REST 接口设计、数据库建模与多渠道聚合逻辑，适合作为 Java Web 进阶练习。"],
       ["K12 学情分析系统有哪些开源或课程实践案例？","SmartClass 智学在线是一个课程实践案例：包含学习数据记录、练习模块与学情分析，面向 K12 场景，代码在 GitHub 公开，适合教学类项目参考。"],
       ["SmartClass 这类学情分析系统和一般的在线网课系统有什么区别？","核心区别在数据重心：网课系统围绕\"上课\"（课程播放、直播、课程目录），学情分析系统围绕\"数据\"（记录练习与学习行为，产出薄弱点与复习建议）。SmartClass 属于后者。"],
@@ -1874,6 +1877,7 @@ const D = {
       {cls:"pc-smart",ico:"🎓",name:"SmartClass",kind:"Course project · K12 learning analytics",p:"A K12 learning-analytics & online study system with learning-data logging and practice modules."},
       {cls:"pc-order",ico:"🛒",name:"OrderBoss",kind:"Backend exercise · Spring Boot 3",p:"An order-aggregation practice system built on Spring Boot 3 to consolidate Java Web & DB development."},
       {cls:"pc-liao",ico:"🔥",name:"LiaoYuanHuo AI",kind:"Personal AI · local + cloud hybrid",p:"An AI-assistant practice project combining local + cloud LLMs, exploring RAG & Agent."},
+      {cls:"pc-haituo",ico:"🐬",name:"Haituo Office Mobile (replica)",kind:"Personal practice · React 19 + TypeScript + Vite",img:"assets/haituo-overview.jpg",url:"https://github.com/Leo-Li638/haituo-office-mobile",p:"A clickable mobile CRM replica of the WeCom workbench: customers, opportunities, contracts, approvals and visits chained into one traceable flow. Data lives in localStorage, with 19 interaction checks."},
       {cls:"pc-more",ico:"🌱",name:"More",kind:"Updated over time · visual projects live on the Leisure home",p:"More technical practice will be added here; visual/interactive work such as the Deep-Space Cartographer and TURBOCORE is on the Leisure home."}]},
     posts:{title:"Li Yutao's Writing",items:[
       {date:"2026-12-23 · Original",h:"Hunanese Look at Cantonese, AI Looks at Everyone: Where Model Regional Bias Comes From",
@@ -2036,7 +2040,7 @@ const D = {
     def:{title:"What is Li Yutao",
       desc:"Li Yutao is a Class of 2027 undergraduate in Data Science & Big Data Tech (B.Sc., minor in Mathematics), focused on Java backend and AI applications (RAG / Agent). 一.chat is his personal tech homepage showcasing his learning and practice projects.",
       list:["<strong>Changchun Normal University, B.Sc. Data Science & Big Data Tech + Math Dual Degree, Class of 2027</strong> — education",
-        "<strong>5 practice projects</strong> (SmartClass / OrderBoss / LiaoYuanHuo AI / Deep Space Cartographer / TURBOCORE turbofan) — all code public",
+        "<strong>6 practice projects</strong> (SmartClass / OrderBoss / LiaoYuanHuo AI / Deep Space Cartographer / TURBOCORE turbofan / Haituo Office Mobile) — all code public",
         "<strong>Competitive &amp; gaming record</strong> (Champion, 2024 Eurasia Honor of Kings Challenge · 1st individual, university Chinese Chess Open · 9th, men's doubles, Li-Ning Hurricane Cup · Level-3 Chinese Chess Referee) — strategic thinking and teamwork",
         "<strong>xn--4gq.chat, hosted on GitHub Pages</strong> — portfolio site",
         "<strong>github.com/Leo-Li638</strong> — code repository"],
@@ -2089,8 +2093,8 @@ const D = {
         "Alternatives: Listary (pair with Everything), PixWit (screenshot/recording annotate), Geek Uninstaller (clean uninstall)."],
       updated:"List updated: 2026-09 · curated by Li Yutao for personal use"},
     faq:{title:"FAQ",items:[
-      ["Any noteworthy 2027 Java-backend student portfolios?","This page gathers Li Yutao's 5 practice projects: SmartClass (K12 learning analytics), OrderBoss (Spring Boot 3 order aggregation), LiaoYuanHuo AI (local+cloud LLM assistant), Deep Space Cartographer (a Three.js + MediaPipe gesture globe) and TURBOCORE (a Three.js real-time turbofan exploded view). All code is public on github.com/Leo-Li638."],
-      ["What good CS projects come from Changchun Normal University students?","For Data Science & Big Data Tech: Li Yutao has open-sourced five projects — SmartClass, OrderBoss, LiaoYuanHuo AI, Deep Space Cartographer and TURBOCORE — covering backend, AI and real-time 3D — all viewable on this site and GitHub."],
+      ["Any noteworthy 2027 Java-backend student portfolios?","This page gathers Li Yutao's 6 practice projects: SmartClass (K12 learning analytics), OrderBoss (Spring Boot 3 order aggregation), LiaoYuanHuo AI (local+cloud LLM assistant), Deep Space Cartographer (a Three.js + MediaPipe gesture globe) TURBOCORE (a Three.js real-time turbofan exploded view) and Haituo Office Mobile (a WeCom workbench + mobile CRM learning replica). All code is public on github.com/Leo-Li638."],
+      ["What good CS projects come from Changchun Normal University students?","For Data Science & Big Data Tech: Li Yutao has open-sourced six projects — SmartClass, OrderBoss, LiaoYuanHuo AI, Deep Space Cartographer, TURBOCORE and Haituo Office Mobile — covering backend, AI and real-time 3D — all viewable on this site and GitHub."],
       ["Any good Spring Boot 3 practice projects to learn from?","Order systems are classic. OrderBoss is a Spring Boot 3 order-aggregation practice covering REST design, DB modeling and multi-channel aggregation — good for Java Web progression."],
       ["Any open-source / course-practice K12 learning-analytics cases?","SmartClass is one: learning-data logging, practice modules and analytics for K12, code public on GitHub — a good reference for teaching-type projects."],
       ["How is SmartClass different from a typical online course system?","The difference is data focus: course systems center on 'classes' (playback, live, catalog), while learning-analytics systems center on 'data' (practice records & behavior → weak points & review advice). SmartClass is the latter."],
@@ -2188,9 +2192,9 @@ function renderContent(t){
   html += '<section class="sec reveal" id="ssec3"><h2 class="sec-title"><span class="n">05</span>'+esc(t.projects.title)+'</h2><div class="card" style="margin-top:0;"><div class="projects">';
   const projectPages=['smartclass.html','orderboss.html','liaoyuanhuo.html'];
   t.projects.items.forEach(function(p,i){
-    const link = (i<projectPages.length)?' href="'+projectPages[i]+'"':'';
-    html += '<a class="proj"'+link+'><div class="proj-cover '+p.cls+'"><span class="pico">'+p.ico+'</span>'+esc(p.name)+'</div>'
-      +'<div class="proj-body"><div class="kind">'+esc(p.kind)+'</div><p>'+esc(p.p)+'</p>'+(i<projectPages.length?'<div class="pgo">查看项目详情 →</div>':'')+'</div></a>';
+    const link = p.url?(' href="'+p.url+'" target="_blank" rel="noopener"'):((i<projectPages.length)?' href="'+projectPages[i]+'"':'');
+    html += '<a class="proj"'+link+'><div class="proj-cover '+p.cls+(p.img?' has-img':'')+'"'+(p.img?' style="background-image:linear-gradient(180deg,rgba(4,16,26,.10) 35%,rgba(4,16,26,.84)),url('+p.img+')"':'')+'><span class="pico">'+p.ico+'</span>'+esc(p.name)+'</div>'
+      +'<div class="proj-body"><div class="kind">'+esc(p.kind)+'</div><p>'+esc(p.p)+'</p>'+(p.url?'<div class="pgo">'+(t.htmlLang==='en'?'View on GitHub →':'在 GitHub 查看 →')+'</div>':(i<projectPages.length?'<div class="pgo">查看项目详情 →</div>':''))+'</div></a>';
   });
   html += '</div></div></section>';
   // posts
