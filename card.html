@@ -46,13 +46,14 @@
   .brand small{font-size:12.5px;color:var(--sub);margin-left:2px}
   /* 主体：左联系 / 右身份 */
   .main{flex:1;display:flex;padding:6px 26px 10px;gap:18px;min-height:0}
-  .contact{flex:1.25;display:flex;flex-direction:column;justify-content:center;gap:9px;min-width:0}
+  .contact{flex:1.25;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
   .c-item{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#2a3648;min-width:0}
   .c-ico{
     flex:none;width:26px;height:26px;border-radius:7px;background:#f0f4fa;
     display:flex;align-items:center;justify-content:center;font-size:13px;
   }
   .c-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .c-item a{color:inherit;text-decoration:none}
   .c-item small{color:var(--sub);font-size:11px;display:block;line-height:1.3}
   .who{
     flex:1;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;
@@ -124,6 +125,18 @@
     <div class="main">
       <div class="contact">
         <div class="c-item">
+          <div class="c-ico">📞</div>
+          <span><a href="tel:13360637585">13360637585</a><small>手机 · 服务时段 9:00–22:00</small></span>
+        </div>
+        <div class="c-item">
+          <div class="c-ico">💬</div>
+          <span>微信号 · LeoLi638<small>加微备注来意</small></span>
+        </div>
+        <div class="c-item">
+          <div class="c-ico">✉️</div>
+          <span><a href="mailto:Tao638@outlook.com">Tao638@outlook.com</a><small>主力邮箱 · 备用 13360637585@163.com</small></span>
+        </div>
+        <div class="c-item">
           <div class="c-ico">🌐</div>
           <span>个人主页 · xn--4gq.chat<small>文章 / 作品集 / 项目展示</small></span>
         </div>
@@ -167,8 +180,8 @@
   var VCF = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(
     "BEGIN:VCARD\nVERSION:3.0\nN:李;玉涛;;;\nFN:李玉涛（Leo）\nNICKNAME:Leo\nORG:长春师范大学\n" +
     "TITLE:AI 应用 / AI+教育 方向 · 2027 届 数据科学与大数据技术（理学学士）· 辅修数学\n" +
-    "URL:https://xn--4gq.chat\nURL:https://github.com/Leo-Li638\n" +
-    "NOTE:全国大学生数学竞赛国家三等奖、美赛 S 奖、数学建模省二、计算机设计大赛省三；高中数学教师资格证、CET-6（538）、普通话二乙、C1。\nEND:VCARD"
+    "TEL;VALUE=TYPE=CELL:13360637585\nEMAIL;TYPE=INTERNET:Tao638@outlook.com\nEMAIL;TYPE=INTERNET:13360637585@163.com\nURL:https://xn--4gq.chat\nURL:https://github.com/Leo-Li638\n" +
+    "NOTE:微信号 LeoLi638，手机 13360637585，邮箱 Tao638@outlook.com。全国大学生数学竞赛国家三等奖、美赛 S 奖、数学建模省二、计算机设计大赛省三；高中数学教师资格证、CET-6（538）、普通话二乙、C1。\nEND:VCARD"
   );
   document.getElementById('saveBtn').addEventListener('click', function () {
     var a = document.createElement('a');
