@@ -45,8 +45,8 @@
   .brand b{font-size:17px;letter-spacing:.5px}
   .brand small{font-size:12.5px;color:var(--sub);margin-left:2px}
   /* 主体：左联系 / 右身份 */
-  .main{flex:1;display:flex;padding:6px 26px 10px;gap:18px;min-height:0}
-  .contact{flex:1.25;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+  .main{flex:1;display:flex;padding:10px 26px 12px;gap:18px;min-height:0}
+  .contact{flex:1.25;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
   .c-item{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#2a3648;min-width:0}
   .c-ico{
     flex:none;width:26px;height:26px;border-radius:7px;background:#f0f4fa;
@@ -76,6 +76,12 @@
     box-shadow:0 2px 8px rgba(20,33,61,.18);
   }
   .qr small{font-size:10px;color:var(--sub);letter-spacing:1px}
+  /* 资历横条 */
+  .creds{
+    flex:none;display:flex;flex-wrap:wrap;gap:5px 18px;align-items:center;
+    padding:10px 26px;background:#f7f9fc;border-top:1px solid var(--line);
+  }
+  .creds .cr{font-size:11.5px;color:#3d4d68;white-space:nowrap;letter-spacing:.2px}
   /* 底部双色条 */
   .stripes{height:12px;display:flex;flex:none}
   .stripes .s1{flex:3;background:var(--blue)}
@@ -109,6 +115,8 @@
     .contact{gap:7px}
     .c-item{font-size:12.5px}
     .actions{flex-direction:column}
+    .creds{gap:4px 12px;padding:8px 18px}
+    .creds .cr{white-space:normal;line-height:1.5}
   }
 </style>
 </head>
@@ -144,14 +152,6 @@
           <div class="c-ico">🐙</div>
           <span>GitHub · github.com/Leo-Li638<small>开源项目与代码仓库</small></span>
         </div>
-        <div class="c-item">
-          <div class="c-ico">🎓</div>
-          <span>长春师范大学 · 数据科学与大数据技术<small>2027 届本科（理学学士）· 辅修数学与应用数学</small></span>
-        </div>
-        <div class="c-item">
-          <div class="c-ico">🏅</div>
-          <span>全国大学生数学竞赛国家三等奖 · 美赛 S 奖<small>高中数学教师资格证 · CET-6（538）</small></span>
-        </div>
       </div>
 
       <div class="who">
@@ -165,6 +165,12 @@
           <small>扫码看名片</small>
         </div>
       </div>
+    </div>
+
+    <div class="creds">
+      <span class="cr">🎓 长春师范大学 · 数据科学与大数据技术（辅修数学）</span>
+      <span class="cr">🏅 数学竞赛国三 · 美赛 S 奖 · 建模省二</span>
+      <span class="cr">🛡 高中数学教资 · CET-6（538）</span>
     </div>
 
     <div class="stripes" aria-hidden="true"><div class="s1"></div><div class="s2"></div><div class="s3"></div></div>
