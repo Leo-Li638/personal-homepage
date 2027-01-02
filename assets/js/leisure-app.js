@@ -222,7 +222,7 @@ function renderContent(t){
         {title:'Certificates & Skills',items:[['CATTI Contest','<b>3rd Prize</b>'],['NAEV','<b>Merit Award</b>'],['Chinese Chess','<b>Level-3 Referee Cert</b>'],['International Competency Program','<b>Certificate</b>']]},
         {title:'Interests & Beyond',items:[['Jilin University Chess Championship','<b>1st Individual · 2nd Team</b>'],['Science Popularization Volunteer','<b>Volunteering</b>'],['Gomoku / Checkers','<b>Runner-up / Champion</b>']]},
         {title:'More Experience',items:[['Challenge Cup','<b>Campus Merit Award</b>'],['Vocational Skills Contest','<b>Merit Award</b>'],['AI Research @ MUST','<b>Outstanding</b>']]},
-        {title:'Signals',items:[['Major GPA','<b>Top 10%</b>'],['Open-source projects','<b>5</b>'],['AI engine samples','<b>837</b>']]},
+        {title:'Signals',items:[['Major GPA','<b>Top 10%</b>'],['Open-source projects','<b>5</b>'],['AI engine samples','<b>847</b>']]},
         {title:'Direction',items:[['Java backend','<b>Building</b>'],['AI applications','<b>RAG / Agent</b>'],['Data science','<b>Applied</b>'],['GEO lab','<b>Measuring</b>']]}
       ],
       foot:['一.chat / Leo','SELECTED RECORDS']
@@ -235,7 +235,7 @@ function renderContent(t){
         {title:'证书与技能',items:[['CATTI 大赛','<b>三等奖</b>'],['NAEV','<b>优胜奖</b>'],['中国象棋','<b>三级裁判证书</b>'],['国际胜任力项目','<b>证书</b>']]},
         {title:'兴趣与综合素质',items:[['吉林省大学生象棋锦标赛','<b>个人第一 · 团体第二</b>'],['科普志愿者','<b>志愿服务</b>'],['五子棋 / 跳棋','<b>院赛亚军 / 冠军</b>']]},
         {title:'更多经历',items:[['挑战杯','<b>校赛优秀奖</b>'],['职秀大赛','<b>优秀奖</b>'],['澳科大 AI 研学','<b>优秀证书</b>']]},
-        {title:'能力信号',items:[['专业绩点','<b>前 10%</b>'],['开源实践项目','<b>5 个</b>'],['AI 引擎有效样本','<b>837</b>']]},
+        {title:'能力信号',items:[['专业绩点','<b>前 10%</b>'],['开源实践项目','<b>5 个</b>'],['AI 引擎有效样本','<b>847</b>']]},
         {title:'当前方向',items:[['Java 后端','<b>工程实践</b>'],['AI 应用','<b>RAG / Agent</b>'],['数据科学','<b>落地分析</b>'],['GEO 实验室','<b>持续测量</b>']]}
       ],
       foot:['一.chat / Leo','精选记录']
